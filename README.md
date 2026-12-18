@@ -92,3 +92,18 @@ restrictions; use a local server instead.)
 - Supplementary reading: Wikipedia (English & 繁體中文)
 
 This project is not affiliated with or endorsed by NASA.
+
+## Cache busting (important when shipping CSS/JS changes)
+
+GitHub Pages + browsers cache `css/*.css` and `js/*.js` aggressively, and
+the HTML has no build step to fingerprint assets. Every `index.html`
+(EN/zh/es/ja and the kid edition) therefore references stylesheets and
+scripts with a version query, e.g. `css/style.css?v=20261219b`.
+
+**Whenever you change any CSS or JS file, bump the `?v=` value in all
+eight index.html files** (date + letter, e.g. `20261219c`), otherwise
+visitors may get new HTML with stale cached CSS/JS — this exact failure
+shipped once (hero cards stuck on "—", old comparison table) and is why
+the version query exists. Data/i18n JSON is fetched with
+`cache: 'no-cache'`, and `embed.html` is fully self-contained, so neither
+needs the query.

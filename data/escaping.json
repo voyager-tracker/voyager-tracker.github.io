@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-18",
+  "source": "NASA JPL Horizons API",
+  "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/",
+  "note_en": "Geometric state vectors from JPL Horizons. Pioneer 10/11 positions are projections along their escape trajectories; no signal has been received from them since the last-contact year shown.",
+  "note_zh": "取自 JPL Horizons 之幾何狀態向量。先鋒10/11號位置為沿逃逸軌道的推算值；自所示失聯年份起未再收到其訊號。",
+  "note_es": "Vectores de estado geométricos de JPL Horizons. Las posiciones de Pioneer 10/11 son proyecciones a lo largo de sus trayectorias de escape; no se recibe señal de ellas desde el año de último contacto indicado.",
+  "note_ja": "JPL Horizonsによる幾何学的状態ベクトル。パイオニア10/11号の位置は脱出軌道に沿った推算であり、表示された音信途絶年以降、信号は受信されていない。",
+  "spacecraft": [
+    {
+      "id": "voyager1",
+      "name": {
+        "en": "Voyager 1",
+        "zh": "航海家1號",
+        "es": "Voyager 1",
+        "ja": "ボイジャー1号"
+      },
+      "horizonsCommand": "-31",
+      "distanceFromSunAU": 172.678,
+      "distanceFromEarthAU": 173.473,
+      "oneWaySignalHours": 24.05,
+      "escapeRateAUyr": 3.561,
+      "status": "active",
+      "lastContactYear": null
+    },
+    {
+      "id": "voyager2",
+      "name": {
+        "en": "Voyager 2",
+        "zh": "航海家2號",
+        "es": "Voyager 2",
+        "ja": "ボイジャー2号"
+      },
+      "horizonsCommand": "-32",
+      "distanceFromSunAU": 144.763,
+      "distanceFromEarthAU": 145.462,
+      "oneWaySignalHours": 20.16,
+      "escapeRateAUyr": 3.174,
+      "status": "active",
+      "lastContactYear": null
+    },
+    {
+      "id": "pioneer10",
+      "name": {
+        "en": "Pioneer 10",
+        "zh": "先鋒10號",
+        "es": "Pioneer 10",
+        "ja": "パイオニア10号"
+      },
+      "horizonsCommand": "-23",
+      "distanceFromSunAU": 142.461,
+      "distanceFromEarthAU": 141.483,
+      "oneWaySignalHours": 19.61,
+      "escapeRateAUyr": 2.494,
+      "status": "lost",
+      "lastContactYear": 2003
+    },
+    {
+      "id": "pioneer11",
+      "name": {
+        "en": "Pioneer 11",
+        "zh": "先鋒11號",
+        "es": "Pioneer 11",
+        "ja": "パイオニア11号"
+      },
+      "horizonsCommand": "-24",
+      "distanceFromSunAU": 118.45,
+      "distanceFromEarthAU": 119.354,
+      "oneWaySignalHours": 16.54,
+      "escapeRateAUyr": 2.333,
+      "status": "lost",
+      "lastContactYear": 1995
+    },
+    {
+      "id": "newhorizons",
+      "name": {
+        "en": "New Horizons",
+        "zh": "新視野號",
+        "es": "New Horizons",
+        "ja": "ニューホライズンズ"
+      },
+      "horizonsCommand": "-98",
+      "distanceFromSunAU": 66.322,
+      "distanceFromEarthAU": 67.229,
+      "oneWaySignalHours": 9.32,
+      "escapeRateAUyr": 2.854,
+      "status": "active",
+      "lastContactYear": null
+    }
+  ]
+}

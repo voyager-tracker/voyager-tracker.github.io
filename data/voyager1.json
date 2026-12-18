@@ -59,6 +59,19 @@
     "note_es": "Vector de estado geométrico de JPL Horizons (sin corrección por tiempo de luz), objetivo -31, época 2026-12-18 00:00 TDB.",
     "note_ja": "JPL Horizonsによる幾何学的状態ベクトル（光行時間補正なし）、ターゲット -31、時刻 2026-12-18 00:00 TDB。"
   },
+  "skyPosition": {
+    "date": "2026-12-18",
+    "raDeg": 259.015,
+    "decDeg": 12.036,
+    "constellation": "Oph",
+    "eclipticLonDeg": 256.853,
+    "eclipticLatDeg": 34.975,
+    "radialVelocityEarthKmS": 12.944,
+    "speedEarthKmS": 33.684,
+    "speedSunKmS": 16.918,
+    "source": "NASA JPL Horizons API",
+    "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/"
+  },
   "status": {
     "en": "Extended Mission — Engineering data resumed Dec 8, 2026; science data paused",
     "zh": "延伸任務中 — 2026年12月8日恢復工程資料，科學資料暫停",

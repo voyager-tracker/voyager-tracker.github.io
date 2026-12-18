@@ -10,6 +10,44 @@ const LAST_VISIT_KEY = 'voyager-tracker-last-visit-v1';
 let returnVisitChecked = false;
 let returnVisitDiffKm = null;
 
+/**
+ * Defensive helpers: hero.js must still fill the cards even if a stale
+ * cached copy of another script (app.js / tracker.js / astronomy.js) is
+ * served alongside new HTML — that exact mix once left the hero on "—"
+ * because the old app.js never called renderHeroAll().
+ */
+const HERO_AU_KM = 149597870.7;
+const HERO_C_KM_S = 299792.458;
+
+function heroEstimate(v) {
+  if (typeof currentEstimate === 'function') {
+    try { return currentEstimate(v); } catch (err) { /* fall through */ }
+  }
+  const elapsedYears = Math.max(0,
+    (Date.now() - new Date(v.baseline.date + 'T00:00:00Z').getTime()) / 86400000) / 365.25;
+  const km = v.baseline.distanceFromEarthKm + v.escapeRateAUyr * HERO_AU_KM * elapsedYears;
+  return { km, au: km / HERO_AU_KM, delayOneWay: km / HERO_C_KM_S / 3600, now: new Date() };
+}
+
+function heroFormatAU(au) {
+  return typeof formatAU === 'function' ? formatAU(au) : au.toFixed(1) + ' AU';
+}
+
+function heroFormatHours(hours, lang) {
+  if (typeof formatHours === 'function') return formatHours(hours, lang);
+  const h = Math.floor(hours), m = Math.round((hours - h) * 60);
+  return `${h}h ${m}m`;
+}
+
+function heroName(v, lang) {
+  if (typeof pickLang === 'function') return pickLang(v.name, lang);
+  return (v.name && (v.name[lang] || v.name.en)) || '';
+}
+
+function heroLang() {
+  return typeof getLang === 'function' ? getLang() : (window.SITE_LANG || 'en');
+}
+
 function canonicalUrl() {
   const link = document.querySelector('link[rel="canonical"]');
   return (link && link.href) || window.location.href.split('#')[0];
@@ -54,17 +92,17 @@ function initShareButtons() {
 }
 
 function renderHeroSummary() {
-  const lang = getLang();
+  const lang = heroLang();
   document.querySelectorAll('.hero-live-card').forEach((card) => {
-    const v = VOYAGER_DATA[card.dataset.voyager];
+    const v = typeof VOYAGER_DATA !== 'undefined' ? VOYAGER_DATA[card.dataset.voyager] : null;
     if (!v) return;
-    const est = currentEstimate(v);
+    const est = heroEstimate(v);
     const nameEl = card.querySelector('.js-hero-name');
     const auEl = card.querySelector('.js-hero-au');
     const sigEl = card.querySelector('.js-hero-signal');
-    if (nameEl) nameEl.textContent = pickLang(v.name, lang);
-    if (auEl) auEl.textContent = formatAU(est.au);
-    if (sigEl) sigEl.textContent = formatHours(est.delayOneWay, lang);
+    if (nameEl) nameEl.textContent = heroName(v, lang);
+    if (auEl) auEl.textContent = heroFormatAU(est.au);
+    if (sigEl) sigEl.textContent = heroFormatHours(est.delayOneWay, lang);
   });
 }
 
@@ -91,7 +129,7 @@ function fillTemplate(template, values) {
 
 function renderMilestones() {
   const container = document.getElementById('milestones');
-  if (!container || !VOYAGER_DATA.voyager1 || !VOYAGER_DATA.voyager2) return;
+  if (!container || typeof VOYAGER_DATA === 'undefined' || !VOYAGER_DATA.voyager1 || !VOYAGER_DATA.voyager2) return;
   const lang = getLang();
   const v1 = VOYAGER_DATA.voyager1;
   const v2 = VOYAGER_DATA.voyager2;
@@ -121,7 +159,7 @@ function renderMilestones() {
   // Estimated date Voyager 1 reaches 175 AU from Earth.
   const targetEl = document.getElementById('milestone-v1-175');
   if (targetEl) {
-    const est = currentEstimate(v1);
+    const est = heroEstimate(v1);
     const remainingAU = 175 - est.au;
     const days = Math.round((remainingAU / v1.escapeRateAUyr) * DAYS_PER_YEAR);
     const date = new Date(Date.now() + days * MS_PER_DAY);
@@ -132,12 +170,72 @@ function renderMilestones() {
       });
   }
 
+  // Derived milestones, all calculated from the baseline (not hard-coded).
+  const sunLightDayEl = document.getElementById('milestone-v1-sun-lightday');
+  if (sunLightDayEl) {
+    const lightDayAU = typeof LIGHT_DAY_AU !== 'undefined' ? LIGHT_DAY_AU : 173.145;
+    const date = typeof dateWhenSunDistanceReachesAU === 'function'
+      ? dateWhenSunDistanceReachesAU(v1.baseline, v1.escapeRateAUyr, lightDayAU)
+      : new Date(new Date(v1.baseline.date + 'T00:00:00Z').getTime() +
+          ((lightDayAU - v1.baseline.distanceFromSunAU) / v1.escapeRateAUyr) * 365.25 * MS_PER_DAY);
+    if (date) {
+      const days = daysUntilUTC(date);
+      sunLightDayEl.textContent = fillTemplate(
+        t(days > 0 ? 'milestones.v1SunLightDay' : 'milestones.v1SunLightDayPassed'), {
+          date: formatMilestoneDate(date, lang),
+          days: days.toLocaleString(localeCode(lang))
+        });
+    }
+  }
+
+  const growthEl = document.getElementById('milestone-signal-growth');
+  if (growthEl) {
+    const growth = (rate) => typeof signalDelayGrowthSecPerDay === 'function'
+      ? signalDelayGrowthSecPerDay(rate)
+      : (rate * HERO_AU_KM) / HERO_C_KM_S / 365.25;
+    growthEl.textContent = fillTemplate(t('milestones.signalGrowth'), {
+      v1: growth(v1.escapeRateAUyr).toFixed(1),
+      v2: growth(v2.escapeRateAUyr).toFixed(1)
+    });
+  }
+
+  const v2LightDayEl = document.getElementById('milestone-v2-lightday');
+  if (v2LightDayEl) v2LightDayEl.textContent = t('milestones.v2LightDay');
+
+  const nextAuEl = document.getElementById('milestone-next-au');
+  if (nextAuEl) {
+    const est = heroEstimate(v1);
+    const nextAU = Math.floor(est.au) + 1;
+    const date = typeof dateWhenEarthDistanceReachesAU === 'function'
+      ? dateWhenEarthDistanceReachesAU(v1.baseline, v1.escapeRateAUyr, nextAU)
+      : new Date(Date.now() + ((nextAU - est.au) / v1.escapeRateAUyr) * 365.25 * MS_PER_DAY);
+    if (date) {
+      nextAuEl.textContent = fillTemplate(t('milestones.nextAU'), {
+        au: nextAU,
+        date: formatMilestoneDate(date, lang),
+        days: daysUntilUTC(date).toLocaleString(localeCode(lang))
+      });
+    }
+  }
+
+  const flightEl = document.getElementById('milestone-flight-days');
+  if (flightEl) {
+    const now = new Date();
+    const flown = (d) => typeof flightDays === 'function'
+      ? flightDays(d, now)
+      : Math.floor((now.getTime() - new Date(d + 'T00:00:00Z').getTime()) / MS_PER_DAY);
+    flightEl.textContent = fillTemplate(t('milestones.flightDays'), {
+      v1: flown(v1.launch.date).toLocaleString(localeCode(lang)),
+      v2: flown(v2.launch.date).toLocaleString(localeCode(lang))
+    });
+  }
+
   // "Since your last visit" — computed once per page load, then the
   // stored snapshot is refreshed for the next visit.
   if (!returnVisitChecked) {
     returnVisitChecked = true;
     try {
-      const est = currentEstimate(v1);
+      const est = heroEstimate(v1);
       const raw = localStorage.getItem(LAST_VISIT_KEY);
       if (raw) {
         const prev = JSON.parse(raw);
@@ -174,3 +272,45 @@ function renderHeroAll() {
 }
 
 document.addEventListener('langchange', renderHeroAll);
+
+/**
+ * Self-init safety net: if bootstrap (possibly a stale cached app.js)
+ * never rendered the hero, fetch the data JSON directly and render.
+ * Runs once, a few seconds after load, only when cards are still "—"
+ * or the milestones strip is still hidden.
+ */
+let heroFallbackStarted = false;
+async function heroFallbackInit() {
+  if (heroFallbackStarted) return;
+  const auEls = document.querySelectorAll('.js-hero-au');
+  const milestones = document.getElementById('milestones');
+  const needsRender = [...auEls].some((el) => !el.textContent.trim() || el.textContent.trim() === '—') ||
+    (milestones && milestones.hidden);
+  if (!needsRender) return;
+  heroFallbackStarted = true;
+  try {
+    if (typeof VOYAGER_DATA === 'undefined' || !VOYAGER_DATA.voyager1 || !VOYAGER_DATA.voyager2) {
+      const root = document.documentElement.getAttribute('data-site-root') || './';
+      const [v1, v2] = await Promise.all([
+        fetch(root + 'data/voyager1.json', { cache: 'no-cache' }).then((r) => r.json()),
+        fetch(root + 'data/voyager2.json', { cache: 'no-cache' }).then((r) => r.json())
+      ]);
+      if (typeof VOYAGER_DATA !== 'undefined') {
+        VOYAGER_DATA.voyager1 = VOYAGER_DATA.voyager1 || v1;
+        VOYAGER_DATA.voyager2 = VOYAGER_DATA.voyager2 || v2;
+      } else {
+        window.VOYAGER_DATA = { voyager1: v1, voyager2: v2 };
+      }
+    }
+    renderHeroAll();
+    setInterval(() => { if (!document.hidden) renderHeroSummary(); }, 1000);
+  } catch (err) {
+    console.warn('Hero fallback render failed:', err);
+  }
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(heroFallbackInit, 3000);
+  });
+}

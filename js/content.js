@@ -107,7 +107,40 @@ function renderSources() {
   fillList(document.getElementById('sources-supplementary'), data.supplementary);
 }
 
+function renderEmbedSnippet() {
+  const area = document.getElementById('embed-snippet');
+  if (!area) return;
+  const lang = getLang();
+  const src = 'https://voyager-tracker.github.io/embed.html' +
+    (lang === 'en' ? '' : `?lang=${lang}`);
+  area.value = `<iframe src="${src}" width="360" height="220" ` +
+    `style="border:0;border-radius:12px" loading="lazy" ` +
+    `title="Voyager 1 & 2 live distance"></iframe>`;
+  const copyBtn = document.getElementById('embed-copy');
+  if (copyBtn && !copyBtn.dataset.bound) {
+    copyBtn.dataset.bound = '1';
+    copyBtn.addEventListener('click', async () => {
+      const feedback = document.getElementById('embed-feedback');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(area.value);
+        } else {
+          area.select();
+          document.execCommand('copy');
+        }
+        if (feedback) {
+          feedback.textContent = t('embed.copied');
+          setTimeout(() => { feedback.textContent = ''; }, 2500);
+        }
+      } catch (err) {
+        console.warn('Copy embed snippet failed:', err);
+      }
+    });
+  }
+}
+
 document.addEventListener('langchange', () => {
   renderGoldenRecordAndPBD();
   renderSources();
+  renderEmbedSnippet();
 });

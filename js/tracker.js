@@ -323,6 +323,7 @@ function renderAll() {
   if (typeof renderGallery === 'function') renderGallery();
   if (typeof renderSources === 'function') renderSources();
   if (typeof renderGoldenRecordAndPBD === 'function') renderGoldenRecordAndPBD();
+  if (typeof renderEmbedSnippet === 'function') renderEmbedSnippet();
   if (typeof drawSolarSystem === 'function') drawSolarSystem();
 }
 

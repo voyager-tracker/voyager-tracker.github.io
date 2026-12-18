@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Voyager 1 &amp; 2 Live Distance — Embed</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 14px 16px;
+    background: #0a1220; color: #f3f7fb;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC',
+      'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  }
+  h1 { font-size: 0.8rem; letter-spacing: 0.12em; margin: 0 0 10px; color: #8fa3c0;
+       font-family: Consolas, 'Courier New', monospace; font-weight: 600; }
+  .craft { display: flex; justify-content: space-between; align-items: baseline;
+           gap: 12px; padding: 8px 0; border-top: 1px solid rgba(140,180,230,0.18); }
+  .craft__name { font-family: Consolas, 'Courier New', monospace; font-size: 0.85rem; }
+  .craft--v1 .craft__name { color: #4fd1ff; }
+  .craft--v2 .craft__name { color: #ffb84f; }
+  .craft__au { font-family: Consolas, 'Courier New', monospace; font-size: 1.35rem;
+               font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .craft__signal { display: block; text-align: right; color: #8fa3c0;
+                   font-size: 0.75rem; font-family: Consolas, 'Courier New', monospace; }
+  footer { margin-top: 10px; font-size: 0.72rem; color: #8fa3c0; }
+  footer a { color: #4fd1ff; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<h1 id="title">VOYAGER 1 + 2 — LIVE DISTANCE FROM EARTH</h1>
+<div class="craft craft--v1">
+  <span class="craft__name" id="name-v1">VOYAGER 1</span>
+  <span><span class="craft__au" id="au-v1">—</span>
+  <span class="craft__signal" id="signal-v1"></span></span>
+</div>
+<div class="craft craft--v2">
+  <span class="craft__name" id="name-v2">VOYAGER 2</span>
+  <span><span class="craft__au" id="au-v2">—</span>
+  <span class="craft__signal" id="signal-v2"></span></span>
+</div>
+<footer>
+  <span id="estimated">Estimated from NASA/JPL Horizons baseline</span> ·
+  <a id="home-link" href="https://voyager-tracker.github.io/" target="_blank" rel="noopener">voyager-tracker.github.io</a>
+</footer>
+<script>
+(function () {
+  var AU_KM = 149597870.7, C_KM_S = 299792.458, MS_PER_DAY = 86400000;
+  var LABELS = {
+    en: { title: 'VOYAGER 1 + 2 — LIVE DISTANCE FROM EARTH', v1: 'VOYAGER 1', v2: 'VOYAGER 2',
+          signal: 'one-way signal', estimated: 'Estimated from NASA/JPL Horizons baseline', home: 'https://voyager-tracker.github.io/' },
+    zh: { title: '航海家1號 + 2號 — 距地球即時距離', v1: '航海家1號', v2: '航海家2號',
+          signal: '單程訊號', estimated: '依 NASA/JPL Horizons 基準估算', home: 'https://voyager-tracker.github.io/zh/' },
+    es: { title: 'VOYAGER 1 + 2 — DISTANCIA EN VIVO DESDE LA TIERRA', v1: 'VOYAGER 1', v2: 'VOYAGER 2',
+          signal: 'señal de ida', estimated: 'Estimado desde la línea base de NASA/JPL Horizons', home: 'https://voyager-tracker.github.io/es/' },
+    ja: { title: 'ボイジャー1号 + 2号 — 地球からのリアルタイム距離', v1: 'ボイジャー1号', v2: 'ボイジャー2号',
+          signal: '片道信号', estimated: 'NASA/JPL Horizonsの基準値から推定', home: 'https://voyager-tracker.github.io/ja/' }
+  };
+  var lang = new URLSearchParams(location.search).get('lang');
+  if (!LABELS[lang]) lang = 'en';
+  var L = LABELS[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+  document.getElementById('title').textContent = L.title;
+  document.getElementById('name-v1').textContent = L.v1;
+  document.getElementById('name-v2').textContent = L.v2;
+  document.getElementById('estimated').textContent = L.estimated;
+  document.getElementById('home-link').href = L.home;
+
+  var craft = { v1: null, v2: null };
+  function estimate(v, now) {
+    var elapsedYears = Math.max(0, (now - new Date(v.baseline.date + 'T00:00:00Z')) / MS_PER_DAY) / 365.25;
+    var km = v.baseline.distanceFromEarthKm + v.escapeRateAUyr * AU_KM * elapsedYears;
+    return { au: km / AU_KM, delayHours: km / C_KM_S / 3600 };
+  }
+  function formatDelay(hours) {
+    var h = Math.floor(hours), m = Math.round((hours - h) * 60);
+    if (lang === 'zh') return h + ' 小時 ' + m + ' 分';
+    if (lang === 'ja') return h + ' 時間 ' + m + ' 分';
+    return h + 'h ' + m + 'm';
+  }
+  function tick() {
+    var now = new Date();
+    ['v1', 'v2'].forEach(function (id) {
+      if (!craft[id]) return;
+      var est = estimate(craft[id], now);
+      document.getElementById('au-' + id).textContent = est.au.toFixed(3) + ' AU';
+      document.getElementById('signal-' + id).textContent =
+        L.signal + ': ' + formatDelay(est.delayHours);
+    });
+  }
+  Promise.all([
+    fetch('data/voyager1.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
+    fetch('data/voyager2.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+  ]).then(function (data) {
+    craft.v1 = data[0]; craft.v2 = data[1];
+    tick();
+    setInterval(tick, 1000);
+  }).catch(function () {
+    document.getElementById('au-v1').textContent = '—';
+    document.getElementById('au-v2').textContent = '—';
+  });
+})();
+</script>
+</body>
+</html>

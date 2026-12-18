@@ -8,7 +8,10 @@
     { "name": "NASA — Voyager Instruments", "url": "https://science.nasa.gov/mission/voyager/instruments/" },
     { "name": "NASA — Voyager Timeline", "url": "https://science.nasa.gov/mission/voyager/timeline/" },
     { "name": "NASA — Voyager Frequently Asked Questions", "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/" },
-    { "name": "NASA Eyes on the Solar System", "url": "https://eyes.nasa.gov/apps/solar-system/" }
+    { "name": "NASA Eyes on the Solar System", "url": "https://eyes.nasa.gov/apps/solar-system/" },
+    { "name": "NASA/JPL Horizons Ephemeris System", "url": "https://ssd.jpl.nasa.gov/horizons/" },
+    { "name": "NASA/JPL DSN Now — Deep Space Network Live Status", "url": "https://eyes.nasa.gov/apps/dsn-now/" },
+    { "name": "NASA Voyager Stories (official news)", "url": "https://science.nasa.gov/mission/voyager/voyager-stories/" }
   ],
   "supplementary": [
     { "name": "Wikipedia (English) — Voyager 1", "url": "https://en.wikipedia.org/wiki/Voyager_1" },

@@ -9,6 +9,7 @@ const VOYAGER_DATA = {
   mission: null,
   sources: null,
   gallery: null,
+  escaping: null,
   usingFallback: false,
   usingCache: false
 };
@@ -139,6 +140,14 @@ async function loadVoyagerData() {
     VOYAGER_DATA.mission = mission;
     VOYAGER_DATA.sources = sources;
     VOYAGER_DATA.gallery = gallery;
+    // Optional five-spacecraft table: a failure here must not take the
+    // whole site down to the fallback snapshot.
+    try {
+      VOYAGER_DATA.escaping = await fetchJson('data/escaping.json');
+    } catch (escapingErr) {
+      console.warn('Escaping-spacecraft data unavailable:', escapingErr);
+      VOYAGER_DATA.escaping = null;
+    }
     return VOYAGER_DATA;
   } catch (primaryErr) {
     console.warn('Primary data load failed, trying cached snapshot:', primaryErr);

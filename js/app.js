@@ -156,6 +156,7 @@ async function bootstrap() {
     await loadVoyagerData();
     renderAll();
     if (typeof renderHeroAll === 'function') renderHeroAll();
+    if (typeof initDsnLive === 'function') initDsnLive();
     applySolarViewTransform();
     initScrollReveal();
   } catch (err) {

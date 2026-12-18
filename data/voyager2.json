@@ -60,6 +60,19 @@
     "note_es": "Vector de estado geométrico de JPL Horizons (sin corrección por tiempo de luz), objetivo -32, época 2026-12-18 00:00 TDB.",
     "note_ja": "JPL Horizonsによる幾何学的状態ベクトル（光行時間補正なし）、ターゲット -32、時刻 2026-12-18 00:00 TDB。"
   },
+  "skyPosition": {
+    "date": "2026-12-18",
+    "raDeg": 302.764,
+    "decDeg": -59.456,
+    "constellation": "Pav",
+    "eclipticLonDeg": 290.523,
+    "eclipticLatDeg": -38.329,
+    "radialVelocityEarthKmS": 24.891,
+    "speedEarthKmS": 37.973,
+    "speedSunKmS": 15.263,
+    "source": "NASA JPL Horizons API",
+    "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/"
+  },
   "status": {
     "en": "Extended Mission — Interstellar Space",
     "zh": "延伸任務中 — 位於星際空間",

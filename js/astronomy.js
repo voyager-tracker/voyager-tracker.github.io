@@ -66,6 +66,44 @@ function currentSunDistanceAU(baseline, escapeRateAUyr, now) {
   return baseline.distanceFromSunAU + escapeRateAUyr * elapsedYears;
 }
 
+/** One light-day expressed in AU (≈173.145 AU). */
+const LIGHT_DAY_AU = (C_KM_S * 86400) / AU_KM;
+
+/**
+ * Estimated date a spacecraft's heliocentric distance reaches targetAU,
+ * projected from its baseline at the escape rate. Returns null when the
+ * baseline has no Sun distance or the rate is not positive.
+ */
+function dateWhenSunDistanceReachesAU(baseline, escapeRateAUyr, targetAU) {
+  if (!baseline || typeof baseline.distanceFromSunAU !== 'number' || !(escapeRateAUyr > 0)) return null;
+  const years = (targetAU - baseline.distanceFromSunAU) / escapeRateAUyr;
+  const baseMs = new Date(baseline.date + 'T00:00:00Z').getTime();
+  return new Date(baseMs + years * DAYS_PER_YEAR * MS_PER_DAY);
+}
+
+/**
+ * Estimated date a spacecraft's Earth distance reaches targetAU,
+ * projected from its baseline at the escape rate (same linear model as
+ * estimateCurrentDistance).
+ */
+function dateWhenEarthDistanceReachesAU(baseline, escapeRateAUyr, targetAU) {
+  if (!baseline || typeof baseline.distanceFromEarthKm !== 'number' || !(escapeRateAUyr > 0)) return null;
+  const years = (targetAU - baseline.distanceFromEarthKm / AU_KM) / escapeRateAUyr;
+  const baseMs = new Date(baseline.date + 'T00:00:00Z').getTime();
+  return new Date(baseMs + years * DAYS_PER_YEAR * MS_PER_DAY);
+}
+
+/** How many seconds the one-way signal delay grows per day. */
+function signalDelayGrowthSecPerDay(escapeRateAUyr) {
+  return (escapeRateAUyr * AU_KM) / C_KM_S / DAYS_PER_YEAR;
+}
+
+/** Whole days elapsed since a YYYY-MM-DD launch date. */
+function flightDays(launchDateStr, now) {
+  const launchMs = new Date(launchDateStr + 'T00:00:00Z').getTime();
+  return Math.floor((now.getTime() - launchMs) / MS_PER_DAY);
+}
+
 function kmToAU(km) {
   return km / AU_KM;
 }
@@ -135,8 +173,10 @@ function formatHours(hours, locale) {
 // Node-only export (unit tests). No-op in the browser, where `module` is undefined.
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    AU_KM, C_KM_S, MS_PER_DAY, DAYS_PER_YEAR, DATA_CLASSIFICATION,
-    daysBetween, estimateCurrentDistance, currentSunDistanceAU, kmToAU, auToKm,
+    AU_KM, C_KM_S, MS_PER_DAY, DAYS_PER_YEAR, DATA_CLASSIFICATION, LIGHT_DAY_AU,
+    daysBetween, estimateCurrentDistance, currentSunDistanceAU,
+    dateWhenSunDistanceReachesAU, dateWhenEarthDistanceReachesAU,
+    signalDelayGrowthSecPerDay, flightDays, kmToAU, auToKm,
     signalDelayHours, heliocentricPosition, distanceBetweenPoints,
     localeCode, formatKm, formatAU, formatBillionKm, formatHours
   };

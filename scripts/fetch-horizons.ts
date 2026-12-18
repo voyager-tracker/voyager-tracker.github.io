@@ -86,6 +86,7 @@ interface DerivedState {
   distanceKm: number;
   distanceAU: number;
   speedKmS: number;
+  radialKmS: number;
   radialAUyr: number;
 }
 
@@ -95,7 +96,28 @@ function addDays(dateStr: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-async function queryVectors(command: string, center: string, date: string): Promise<StateVector> {
+/** fetch with a few retries — Horizons occasionally drops connections. */
+async function fetchWithRetry(url: string, attempts = 3): Promise<Response> {
+  let lastErr: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fetch(url, { signal: AbortSignal.timeout(30_000) });
+    } catch (err) {
+      lastErr = err;
+      if (i < attempts - 1) {
+        await new Promise((resolvePromise) => setTimeout(resolvePromise, 2000 * (i + 1)));
+      }
+    }
+  }
+  throw lastErr;
+}
+
+async function queryVectors(
+  command: string,
+  center: string,
+  date: string,
+  refPlane: 'ECLIPTIC' | 'FRAME' = 'ECLIPTIC'
+): Promise<StateVector> {
   const params = new URLSearchParams({
     format: 'text',
     COMMAND: `'${command}'`,
@@ -103,6 +125,8 @@ async function queryVectors(command: string, center: string, date: string): Prom
     MAKE_EPHEM: `'YES'`,
     EPHEM_TYPE: `'VECTORS'`,
     CENTER: `'${center}'`,
+    REF_PLANE: `'${refPlane}'`,
+    REF_SYSTEM: `'ICRF'`,
     VEC_CORR: `'NONE'`,
     OUT_UNITS: `'KM-S'`,
     START_TIME: `'${date}'`,
@@ -112,7 +136,7 @@ async function queryVectors(command: string, center: string, date: string): Prom
   });
 
   const url = `${HORIZONS_ENDPOINT}?${params.toString()}`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  const res = await fetchWithRetry(url);
   if (!res.ok) {
     throw new Error(`Horizons HTTP ${res.status} for COMMAND=${command} CENTER=${center}`);
   }
@@ -157,13 +181,14 @@ function derive(v: StateVector): DerivedState {
   const speedKmS = Math.sqrt(v.vx ** 2 + v.vy ** 2 + v.vz ** 2);
   const radialKmS = (v.x * v.vx + v.y * v.vy + v.z * v.vz) / distanceKm;
   const radialAUyr = (radialKmS * SEC_PER_YEAR) / AU_KM;
-  return { distanceKm, distanceAU: distanceKm / AU_KM, speedKmS, radialAUyr };
+  return { distanceKm, distanceAU: distanceKm / AU_KM, speedKmS, radialKmS, radialAUyr };
 }
 
 interface FetchedSpacecraft {
   target: SpacecraftTarget;
   earth: DerivedState;
   sun: DerivedState;
+  earthVec: StateVector;
 }
 
 /**
@@ -264,7 +289,7 @@ function renderBaselineBlock(b: BaselineFields): string {
  * (JSON.stringify has no memory of the original whitespace), producing a
  * huge, noisy diff for what is conceptually a 3-field update.
  */
-function updateDataFile(dir: string, fileName: string, escapeRateAUyr: number, speedKmS: number, baseline: BaselineFields): void {
+function updateDataFile(dir: string, fileName: string, escapeRateAUyr: number, speedKmS: number, baseline: BaselineFields, sky: SkyPosition): void {
   const filePath = resolve(dir, fileName);
   const original = readFileSync(filePath, 'utf8');
 
@@ -278,15 +303,215 @@ function updateDataFile(dir: string, fileName: string, escapeRateAUyr: number, s
   }
   updated = updated.replace(baselineBlockRegex, renderBaselineBlock(baseline));
 
+  const skyBlockRegex = /  "skyPosition": \{[\s\S]*?\n  \},/;
+  if (skyBlockRegex.test(updated)) {
+    updated = updated.replace(skyBlockRegex, renderSkyPositionBlock(sky));
+  } else {
+    updated = updated.replace(
+      renderBaselineBlock(baseline),
+      renderBaselineBlock(baseline) + '\n' + renderSkyPositionBlock(sky)
+    );
+  }
+
   writeFileSync(filePath, updated, 'utf8');
 }
 
 async function fetchSpacecraft(target: SpacecraftTarget, date: string): Promise<FetchedSpacecraft> {
+  // Earth-centered vector in the ICRF equatorial frame (REF_PLANE=FRAME)
+  // so RA/Dec fall out directly; magnitudes are frame-independent, so the
+  // baseline distance/speed are unaffected. Sun vector stays ecliptic.
   const [earthVec, sunVec] = await Promise.all([
-    queryVectors(target.horizonsCommand, '500@399', date),
+    queryVectors(target.horizonsCommand, '500@399', date, 'FRAME'),
     queryVectors(target.horizonsCommand, '500@10', date)
   ]);
-  return { target, earth: derive(earthVec), sun: derive(sunVec) };
+  return { target, earth: derive(earthVec), sun: derive(sunVec), earthVec };
+}
+
+/* ---------- Sky position (RA/Dec, constellation, ecliptic coords) ---- */
+
+interface SkyPosition {
+  date: string;
+  raDeg: number;
+  decDeg: number;
+  constellation: string | null;
+  eclipticLonDeg: number;
+  eclipticLatDeg: number;
+  radialVelocityEarthKmS: number;
+  speedEarthKmS: number;
+  speedSunKmS: number;
+  source: string;
+  sourceUrl: string;
+}
+
+const OBLIQUITY_DEG = 23.4392911; // J2000 mean obliquity
+
+function computeSkyPosition(
+  date: string,
+  earthVec: StateVector,
+  earth: DerivedState,
+  sun: DerivedState,
+  constellation: string | null
+): SkyPosition {
+  const r = Math.sqrt(earthVec.x ** 2 + earthVec.y ** 2 + earthVec.z ** 2);
+  const raDeg = ((Math.atan2(earthVec.y, earthVec.x) * 180) / Math.PI + 360) % 360;
+  const decDeg = (Math.asin(earthVec.z / r) * 180) / Math.PI;
+  // Rotate equatorial (ICRF) to ecliptic coordinates about the x-axis.
+  const eps = (OBLIQUITY_DEG * Math.PI) / 180;
+  const yEcl = Math.cos(eps) * earthVec.y + Math.sin(eps) * earthVec.z;
+  const zEcl = -Math.sin(eps) * earthVec.y + Math.cos(eps) * earthVec.z;
+  const eclipticLonDeg = ((Math.atan2(yEcl, earthVec.x) * 180) / Math.PI + 360) % 360;
+  const eclipticLatDeg = (Math.asin(zEcl / r) * 180) / Math.PI;
+  const round = (n: number, dp: number) => Number(n.toFixed(dp));
+  return {
+    date,
+    raDeg: round(raDeg, 3),
+    decDeg: round(decDeg, 3),
+    constellation,
+    eclipticLonDeg: round(eclipticLonDeg, 3),
+    eclipticLatDeg: round(eclipticLatDeg, 3),
+    radialVelocityEarthKmS: round(earth.radialKmS, 3),
+    speedEarthKmS: round(earth.speedKmS, 3),
+    speedSunKmS: round(sun.speedKmS, 3),
+    source: 'NASA JPL Horizons API',
+    sourceUrl: 'https://ssd.jpl.nasa.gov/horizons/'
+  };
+}
+
+/**
+ * Constellation (IAU abbreviation, e.g. "Oph") from Horizons OBSERVER
+ * quantity 29, geocentric. Best-effort: returns null on any failure so a
+ * constellation lookup problem never blocks the baseline update; the
+ * caller then keeps the previously stored value.
+ */
+async function queryConstellation(command: string, date: string): Promise<string | null> {
+  try {
+    const params = new URLSearchParams({
+      format: 'text',
+      COMMAND: `'${command}'`,
+      OBJ_DATA: `'NO'`,
+      MAKE_EPHEM: `'YES'`,
+      EPHEM_TYPE: `'OBSERVER'`,
+      CENTER: `'500@399'`,
+      START_TIME: `'${date}'`,
+      STOP_TIME: `'${addDays(date, 1)}'`,
+      STEP_SIZE: `'1d'`,
+      QUANTITIES: `'29'`,
+      CSV_FORMAT: `'YES'`
+    });
+    const res = await fetchWithRetry(`${HORIZONS_ENDPOINT}?${params.toString()}`);
+    if (!res.ok) return null;
+    const text = await res.text();
+    const soe = text.match(/\$\$SOE([\s\S]*?)\$\$EOE/);
+    if (!soe) return null;
+    const months = new Set(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
+    const tokens = soe[1].match(/\b[A-Z][a-z]{2}\b/g) ?? [];
+    const codes = tokens.filter((tok) => !months.has(tok));
+    return codes.length ? codes[codes.length - 1] : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderSkyPositionBlock(sky: SkyPosition): string {
+  return [
+    '  "skyPosition": {',
+    `    "date": "${sky.date}",`,
+    `    "raDeg": ${sky.raDeg},`,
+    `    "decDeg": ${sky.decDeg},`,
+    `    "constellation": ${sky.constellation ? `"${sky.constellation}"` : 'null'},`,
+    `    "eclipticLonDeg": ${sky.eclipticLonDeg},`,
+    `    "eclipticLatDeg": ${sky.eclipticLatDeg},`,
+    `    "radialVelocityEarthKmS": ${sky.radialVelocityEarthKmS},`,
+    `    "speedEarthKmS": ${sky.speedEarthKmS},`,
+    `    "speedSunKmS": ${sky.speedSunKmS},`,
+    `    "source": "${sky.source}",`,
+    `    "sourceUrl": "${sky.sourceUrl}"`,
+    '  },'
+  ].join('\n');
+}
+
+/* ---------- Five escaping spacecraft (data/escaping.json) ------------ */
+
+interface EscapingTarget {
+  id: string;
+  horizonsCommand: string;
+  name: { en: string; zh: string; es: string; ja: string };
+  status: 'active' | 'lost';
+  lastContactYear: number | null;
+}
+
+const ESCAPING_TARGETS: EscapingTarget[] = [
+  { id: 'voyager1', horizonsCommand: '-31', status: 'active', lastContactYear: null,
+    name: { en: 'Voyager 1', zh: '航海家1號', es: 'Voyager 1', ja: 'ボイジャー1号' } },
+  { id: 'voyager2', horizonsCommand: '-32', status: 'active', lastContactYear: null,
+    name: { en: 'Voyager 2', zh: '航海家2號', es: 'Voyager 2', ja: 'ボイジャー2号' } },
+  { id: 'pioneer10', horizonsCommand: '-23', status: 'lost', lastContactYear: 2003,
+    name: { en: 'Pioneer 10', zh: '先鋒10號', es: 'Pioneer 10', ja: 'パイオニア10号' } },
+  { id: 'pioneer11', horizonsCommand: '-24', status: 'lost', lastContactYear: 1995,
+    name: { en: 'Pioneer 11', zh: '先鋒11號', es: 'Pioneer 11', ja: 'パイオニア11号' } },
+  { id: 'newhorizons', horizonsCommand: '-98', status: 'active', lastContactYear: null,
+    name: { en: 'New Horizons', zh: '新視野號', es: 'New Horizons', ja: 'ニューホライズンズ' } }
+];
+
+/**
+ * Refresh data/escaping.json for all five solar-system escapees.
+ * Voyager rows reuse the already-fetched vectors. Best-effort: on any
+ * failure the previous file is kept and a warning is logged, so the
+ * baseline update (the primary job) still succeeds.
+ */
+async function updateEscapingFile(date: string, voyagers: FetchedSpacecraft[]): Promise<void> {
+  try {
+    const rows = [];
+    for (const target of ESCAPING_TARGETS) {
+      const known = voyagers.find((v) => v.target.id === target.id);
+      let earth: DerivedState;
+      let sun: DerivedState;
+      if (known) {
+        earth = known.earth;
+        sun = known.sun;
+      } else {
+        const [earthVec, sunVec] = await Promise.all([
+          queryVectors(target.horizonsCommand, '500@399', date),
+          queryVectors(target.horizonsCommand, '500@10', date)
+        ]);
+        earth = derive(earthVec);
+        sun = derive(sunVec);
+      }
+      if (!(sun.distanceAU > 30 && sun.distanceAU < 250) || !(sun.speedKmS > 5 && sun.speedKmS < 30)) {
+        throw new Error(
+          `[${target.id}] implausible escaping-spacecraft state: ` +
+          `${sun.distanceAU.toFixed(1)} AU from Sun at ${sun.speedKmS.toFixed(2)} km/s`
+        );
+      }
+      rows.push({
+        id: target.id,
+        name: target.name,
+        horizonsCommand: target.horizonsCommand,
+        distanceFromSunAU: Number(sun.distanceAU.toFixed(3)),
+        distanceFromEarthAU: Number(earth.distanceAU.toFixed(3)),
+        oneWaySignalHours: Number((earth.distanceKm / C_KM_S / 3600).toFixed(2)),
+        escapeRateAUyr: Number(sun.radialAUyr.toFixed(3)),
+        status: target.status,
+        lastContactYear: target.lastContactYear
+      });
+      console.log(`  ✓ escaping ${target.id}: ${sun.distanceAU.toFixed(1)} AU from Sun (${target.status})`);
+    }
+    rows.sort((a, b) => b.distanceFromSunAU - a.distanceFromSunAU);
+    const payload = {
+      date,
+      source: 'NASA JPL Horizons API',
+      sourceUrl: 'https://ssd.jpl.nasa.gov/horizons/',
+      note_en: 'Geometric state vectors from JPL Horizons. Pioneer 10/11 positions are projections along their escape trajectories; no signal has been received from them since the last-contact year shown.',
+      note_zh: '取自 JPL Horizons 之幾何狀態向量。先鋒10/11號位置為沿逃逸軌道的推算值；自所示失聯年份起未再收到其訊號。',
+      note_es: 'Vectores de estado geométricos de JPL Horizons. Las posiciones de Pioneer 10/11 son proyecciones a lo largo de sus trayectorias de escape; no se recibe señal de ellas desde el año de último contacto indicado.',
+      note_ja: 'JPL Horizonsによる幾何学的状態ベクトル。パイオニア10/11号の位置は脱出軌道に沿った推算であり、表示された音信途絶年以降、信号は受信されていない。',
+      spacecraft: rows
+    };
+    writeFileSync(resolve(DATA_DIR, 'escaping.json'), JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  } catch (err) {
+    console.warn('Escaping-spacecraft update failed — keeping previous data/escaping.json.');
+    console.warn(err instanceof Error ? err.message : err);
+  }
 }
 
 function buildBaselineNote(date: string, command: string) {
@@ -315,6 +540,13 @@ async function main(): Promise<void> {
 
     const fresh = await fetchSpacecraft(target, date);
     sanityCheck(target.id, fresh, previousBaselineAU, previousEscapeRateAUyr, elapsedDays);
+    const constellation =
+      (await queryConstellation(target.horizonsCommand, date)) ??
+      existing.skyPosition?.constellation ??
+      null;
+    (fresh as FetchedSpacecraft & { sky: SkyPosition }).sky = computeSkyPosition(
+      date, fresh.earthVec, fresh.earth, fresh.sun, constellation
+    );
     results.push(fresh);
     console.log(
       `  ✓ ${target.id}: ${fresh.earth.distanceAU.toFixed(3)} AU from Earth, ` +
@@ -323,7 +555,9 @@ async function main(): Promise<void> {
   }
 
   // All fetches + sanity checks passed — now (and only now) write files.
-  for (const { target, earth, sun } of results) {
+  for (const result of results) {
+    const { target, earth, sun } = result;
+    const sky = (result as FetchedSpacecraft & { sky: SkyPosition }).sky;
     const baseline: BaselineFields = {
       date,
       distanceFromEarthKm: Math.round(earth.distanceKm),
@@ -334,8 +568,10 @@ async function main(): Promise<void> {
       sourceUrl: 'https://ssd.jpl.nasa.gov/horizons/',
       ...buildBaselineNote(date, target.horizonsCommand)
     };
-    updateDataFile(DATA_DIR, target.jsonFileName, Number(sun.radialAUyr.toFixed(3)), Number(sun.speedKmS.toFixed(1)), baseline);
+    updateDataFile(DATA_DIR, target.jsonFileName, Number(sun.radialAUyr.toFixed(3)), Number(sun.speedKmS.toFixed(1)), baseline, sky);
   }
+
+  await updateEscapingFile(date, results);
 
   console.log(`Done. Updated baseline (${DATA_CLASSIFICATION.OFFICIAL}) for ${date} in: ${DATA_DIR}`);
 }

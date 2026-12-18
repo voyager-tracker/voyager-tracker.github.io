@@ -27,9 +27,9 @@
 <meta name="twitter:description" content="Track both Voyager spacecraft together — distance, speed, signal delay, and interstellar status, based on official NASA data.">
 <meta name="twitter:image" content="https://images-assets.nasa.gov/image/PIA26353/PIA26353~orig.jpg">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/style.css?v=20261219b">
+<link rel="stylesheet" href="css/responsive.css?v=20261219b">
+<link rel="stylesheet" href="css/animations.css?v=20261219b">
 
 <!-- Google AdSense: Auto ads (Google automatically selects ad placement) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512317781873771"
@@ -98,6 +98,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Not for a very long time. In about 40,000 years Voyager 1 will pass within roughly 1.6 light-years of the star Gliese 445, and in about 296,000 years Voyager 2 will pass about 4.3 light-years from Sirius. They will drift through the Milky Way for billions of years, carrying the Golden Record."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there no live science data from the Voyagers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The science instruments send their measurements to Earth through the Deep Space Network, but the data is not published as a live stream. Instrument teams process and calibrate it first — for example, plasma wave (PWS) data is prepared by the University of Iowa team and archived in NASA's Planetary Data System, typically 6–18 months after it was recorded. This site therefore shows positions calculated from official NASA ephemerides and the live DSN contact status, not live instrument readings."
       }
     }
   ]
@@ -195,6 +203,11 @@
         <li id="milestone-v2-50"></li>
         <li id="milestone-v1-50"></li>
         <li id="milestone-v1-175"></li>
+        <li id="milestone-v1-sun-lightday"></li>
+        <li id="milestone-next-au"></li>
+        <li id="milestone-signal-growth"></li>
+        <li id="milestone-v2-lightday"></li>
+        <li id="milestone-flight-days"></li>
       </ul>
       <p class="milestones__return" id="return-visit" hidden></p>
     </div>
@@ -293,6 +306,24 @@
     </div>
   </section>
 
+  <!-- ESCAPING SPACECRAFT -->
+  <section class="section reveal" id="escaping">
+    <h2 class="section-heading" data-i18n="escaping.heading">FIVE SPACECRAFT LEAVING THE SOLAR SYSTEM</h2>
+    <p class="section-sub" data-i18n="escaping.sub">Only five spacecraft are on escape trajectories out of the solar system. Distances from JPL Horizons; positions of the silent Pioneers are projections, not measurements.</p>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead><tr>
+          <th data-i18n="escaping.col.spacecraft">Spacecraft</th>
+          <th data-i18n="escaping.col.distanceSun">Distance from Sun</th>
+          <th data-i18n="escaping.col.signal">One-way Signal Time</th>
+          <th data-i18n="escaping.col.status">Status</th>
+        </tr></thead>
+        <tbody id="escaping-table-body"></tbody>
+      </table>
+    </div>
+    <p class="escaping-asof" id="escaping-asof"></p>
+  </section>
+
   <!-- TIMELINE -->
   <section class="section reveal" id="timeline">
     <h2 class="section-heading" data-i18n="timeline.heading">VOYAGER TIMELINE</h2>
@@ -315,6 +346,10 @@
     <h2 class="section-heading" data-i18n="dsn.heading">DEEP SPACE NETWORK</h2>
     <p class="section-sub" data-i18n="dsn.sub">NASA communicates with both Voyagers via the Deep Space Network (DSN).</p>
     <p class="dsn-diagram">VOYAGER → DEEP SPACE → EARTH → DSN</p>
+    <h3 class="section-heading" style="font-size:1.2rem;" data-i18n="dsn.liveHeading">LIVE DSN CONTACTS</h3>
+    <p class="section-sub" data-i18n="dsn.liveSub">Which Deep Space Network antenna is talking to each Voyager right now, from NASA/JPL&#x27;s public DSN Now feed. Updated every minute; contacts come and go as Earth rotates.</p>
+    <div id="dsn-live" aria-live="polite"></div>
+    <p class="dsn-live__source"><span data-i18n="dsn.liveSource">Source: NASA/JPL DSN Now</span> · <a href="https://eyes.nasa.gov/apps/dsn-now/" target="_blank" rel="noopener noreferrer">DSN Now ↗</a></p>
     <div class="dsn-stations" id="dsn-stations"></div>
   </section>
 
@@ -406,6 +441,56 @@
         <h3 data-i18n="faq.q4">Will the Voyagers ever reach another star?</h3>
         <p data-i18n="faq.a4">Not for a very long time.</p>
       </article>
+      <article class="faq-item">
+        <h3 data-i18n="faq.q5">Why is there no live science data from the Voyagers?</h3>
+        <p data-i18n="faq.a5">The science instruments send their measurements to Earth through the Deep Space Network, but the data is not published as a live stream. Instrument teams process and calibrate it first — for example, plasma wave (PWS) data is prepared by the University of Iowa team and archived in NASA&#x27;s Planetary Data System, typically 6–18 months after it was recorded. This site therefore shows positions calculated from official NASA ephemerides and the live DSN contact status, not live instrument readings.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- EMBED -->
+  <section class="section section--alt reveal" id="embed">
+    <h2 class="section-heading" data-i18n="embed.heading">EMBED THIS TRACKER</h2>
+    <p class="section-sub" data-i18n="embed.sub">Add a lightweight live Voyager distance widget to your own page with this iframe snippet:</p>
+    <div class="embed-box">
+      <textarea id="embed-snippet" readonly aria-label="iframe embed code"></textarea>
+      <div class="embed-actions">
+        <button class="share-btn" id="embed-copy" type="button" data-i18n="embed.copy">Copy snippet</button>
+        <span class="share-feedback" id="embed-feedback" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDED SITES -->
+  <section class="section reveal" id="recommended">
+    <h2 class="section-heading" data-i18n="recommended.heading">RECOMMENDED SITES</h2>
+    <p class="section-sub" data-i18n="recommended.sub">Other places to follow the Voyagers, from official NASA tools to independent trackers and amateur radio listeners.</p>
+    <div class="recommended-grid">
+      <div class="recommended-col">
+        <h3 data-i18n="recommended.official">Official &amp; Professional</h3>
+        <ul>
+          <li><a href="https://science.nasa.gov/eyes/" target="_blank" rel="noopener noreferrer">NASA Eyes ↗</a><p data-i18n="rec.nasaEyes">NASA&#x27;s official 3D solar system, including the DSN Now live antenna status.</p></li>
+          <li><a href="https://science.nasa.gov/mission/voyager/voyager-stories/" target="_blank" rel="noopener noreferrer">NASA Voyager Stories ↗</a><p data-i18n="rec.nasaStories">NASA&#x27;s official Voyager news blog.</p></li>
+          <li><a href="https://www.cdscc.nasa.gov/Pages/trackingtoday.html" target="_blank" rel="noopener noreferrer">Canberra DSN ↗</a><p data-i18n="rec.canberra">Canberra Deep Space Communication Complex daily tracking schedule.</p></li>
+          <li><a href="https://www.planetary.org/articles/fantastic-voyagers" target="_blank" rel="noopener noreferrer">The Planetary Society ↗</a><p data-i18n="rec.planetarySociety">The Planetary Society&#x27;s overview of the Voyager missions.</p></li>
+        </ul>
+      </div>
+      <div class="recommended-col">
+        <h3 data-i18n="recommended.independent">Independent Trackers</h3>
+        <ul>
+          <li><a href="https://orbinauts.com/where-is-voyager-1-now/" target="_blank" rel="noopener noreferrer">Orbinauts ↗</a><p data-i18n="rec.orbinauts">Independent tracker with sky coordinates and all five escaping spacecraft.</p></li>
+          <li><a href="https://livetrack.ing/guides/how-far-is-voyager-1" target="_blank" rel="noopener noreferrer">livetrack.ing ↗</a><p data-i18n="rec.livetrack">Live distance guides for Voyager and other deep-space probes.</p></li>
+          <li><a href="https://orbitcodex.com/probes/voyager-1-interstellar-space" target="_blank" rel="noopener noreferrer">Orbit Codex ↗</a><p data-i18n="rec.orbitCodex">Probe profiles with derived milestones such as light-day dates.</p></li>
+          <li><a href="https://stellarview.live/voyager" target="_blank" rel="noopener noreferrer">Stellar View ↗</a><p data-i18n="rec.stellarView">Independent Voyager position and status page.</p></li>
+          <li><a href="https://jasperbernaers.com/deep-space-comms/" target="_blank" rel="noopener noreferrer">Jasper Bernaers — DSN ↗</a><p data-i18n="rec.jasperDsn">The live Deep Space Network explained in plain English.</p></li>
+        </ul>
+      </div>
+      <div class="recommended-col">
+        <h3 data-i18n="recommended.amateur">Amateur Radio</h3>
+        <ul>
+          <li><a href="https://groups.io/g/Amateur-DSN/topics" target="_blank" rel="noopener noreferrer">Amateur-DSN ↗</a><p data-i18n="rec.amateurDsn">Forum for amateur deep-space signal reception enthusiasts.</p></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -440,6 +525,7 @@
     </div>
     <p class="sources-note" data-i18n="sources.note">NASA is the primary and authoritative source for all mission data on this site.</p>
     <p class="sources-note" data-i18n="sources.eyes">Our visualization is an educational companion to NASA's official resources, not a replacement.</p>
+    <p class="sources-note" data-i18n="sources.credit">Data: NASA/JPL Horizons ephemeris · NASA/JPL DSN Now · NASA Voyager Stories. Images: NASA/JPL-Caltech.</p>
   </section>
 </main>
 
@@ -450,18 +536,20 @@
   <h2 data-i18n="footer.title">VOYAGER 1 + 2 TRACKER</h2>
   <p data-i18n="footer.body">An independent educational visualization based primarily on publicly available NASA mission data. NASA is the primary source of mission information. This website is not affiliated with or operated by NASA.</p>
   <p data-i18n="footer.copyright">© 2026 Voyager Tracker</p>
+  <p data-i18n="sources.credit">Data: NASA/JPL Horizons ephemeris · NASA/JPL DSN Now · NASA Voyager Stories. Images: NASA/JPL-Caltech.</p>
 </footer>
 
-<script src="js/astronomy.js" defer></script>
-<script src="js/i18n.js" defer></script>
-<script src="js/data.js" defer></script>
-<script src="js/tracker.js" defer></script>
-<script src="js/compare.js" defer></script>
-<script src="js/timeline.js" defer></script>
-<script src="js/solarsystem.js" defer></script>
-<script src="js/gallery.js" defer></script>
-<script src="js/content.js" defer></script>
-<script src="js/hero.js" defer></script>
-<script src="js/app.js" defer></script>
+<script src="js/astronomy.js?v=20261219b" defer></script>
+<script src="js/i18n.js?v=20261219b" defer></script>
+<script src="js/data.js?v=20261219b" defer></script>
+<script src="js/tracker.js?v=20261219b" defer></script>
+<script src="js/compare.js?v=20261219b" defer></script>
+<script src="js/timeline.js?v=20261219b" defer></script>
+<script src="js/solarsystem.js?v=20261219b" defer></script>
+<script src="js/gallery.js?v=20261219b" defer></script>
+<script src="js/content.js?v=20261219b" defer></script>
+<script src="js/hero.js?v=20261219b" defer></script>
+<script src="js/dsn.js?v=20261219b" defer></script>
+<script src="js/app.js?v=20261219b" defer></script>
 </body>
 </html>

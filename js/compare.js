@@ -16,6 +16,23 @@ function compareField(obj, lang, prefix = '') {
   return obj[lang] || obj.en || '';
 }
 
+/** Right ascension degrees -> "17h 13m" */
+function formatRA(raDeg) {
+  const totalMinutes = ((raDeg % 360) + 360) % 360 / 15 * 60;
+  const h = Math.floor(totalMinutes / 60);
+  const m = Math.floor(totalMinutes % 60);
+  return `${h}h ${String(m).padStart(2, '0')}m`;
+}
+
+/** Declination degrees -> "+12° 01′" */
+function formatDec(decDeg) {
+  const sign = decDeg < 0 ? '−' : '+';
+  const abs = Math.abs(decDeg);
+  const d = Math.floor(abs);
+  const m = Math.floor((abs - d) * 60);
+  return `${sign}${d}° ${String(m).padStart(2, '0')}′`;
+}
+
 function renderCompare() {
   const body = document.getElementById('compare-table-body');
   if (!body || !VOYAGER_DATA.voyager1) return;
@@ -25,6 +42,24 @@ function renderCompare() {
   const sun1 = currentSunDistanceAU(v1.baseline, v1.escapeRateAUyr, e1.now);
   const sun2 = currentSunDistanceAU(v2.baseline, v2.escapeRateAUyr, e2.now);
   const activeCount = (v) => v.instruments.active.length + ' / ' + v.instruments.totalExperiments;
+  const skyText = (v) => {
+    const s = v.skyPosition;
+    if (!s) return '—';
+    const constellation = s.constellation ? t('constellation.' + s.constellation) : '';
+    const named = constellation && !constellation.startsWith('constellation.')
+      ? ` · ${constellation}` : '';
+    return `RA ${formatRA(s.raDeg)} · Dec ${formatDec(s.decDeg)}${named}`;
+  };
+  const eclipticText = (v) => {
+    const s = v.skyPosition;
+    if (!s) return '—';
+    return `${s.eclipticLonDeg.toFixed(1)}° / ${s.eclipticLatDeg >= 0 ? '+' : ''}${s.eclipticLatDeg.toFixed(1)}°`;
+  };
+  const skyNum = (v, field, digits) => {
+    const s = v.skyPosition;
+    return s && typeof s[field] === 'number'
+      ? `${s[field].toFixed(digits)} ${t('unit.kmS')}` : '—';
+  };
   const rows = [
     [t('compare.row.launch'), v1.launch.date, v2.launch.date],
     [t('compare.row.distanceEarth'), formatAU(e1.au), formatAU(e2.au)],
@@ -34,7 +69,11 @@ function renderCompare() {
     [t('compare.row.interstellar'), v1.interstellar.date, v2.interstellar.date],
     [t('compare.row.status'), compareField(v1.status, lang), compareField(v2.status, lang)],
     [t('compare.row.instruments'), activeCount(v1), activeCount(v2)],
-    [t('compare.row.direction'), compareField(v1.direction, lang, 'note'), compareField(v2.direction, lang, 'note')]
+    [t('compare.row.direction'), compareField(v1.direction, lang, 'note'), compareField(v2.direction, lang, 'note')],
+    [t('compare.row.skyPosition'), skyText(v1), skyText(v2)],
+    [t('compare.row.eclipticCoords'), eclipticText(v1), eclipticText(v2)],
+    [t('compare.row.radialVelocityEarth'), skyNum(v1, 'radialVelocityEarthKmS', 2), skyNum(v2, 'radialVelocityEarthKmS', 2)],
+    [t('compare.row.speedEarth'), skyNum(v1, 'speedEarthKmS', 2), skyNum(v2, 'speedEarthKmS', 2)]
   ];
   const frag = document.createDocumentFragment();
   rows.forEach(([label, c1, c2]) => {
@@ -97,10 +136,46 @@ function renderDistanceBetween() {
   `;
 }
 
+function renderEscaping() {
+  const body = document.getElementById('escaping-table-body');
+  if (!body) return;
+  const data = VOYAGER_DATA.escaping;
+  const section = document.getElementById('escaping');
+  if (!data || !Array.isArray(data.spacecraft) || !data.spacecraft.length) {
+    if (section) section.hidden = true;
+    return;
+  }
+  if (section) section.hidden = false;
+  const lang = getLang();
+  const frag = document.createDocumentFragment();
+  data.spacecraft.forEach((craft) => {
+    const tr = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = compareField(craft.name, lang);
+    const dist = document.createElement('td');
+    dist.textContent = formatAU(craft.distanceFromSunAU);
+    const signal = document.createElement('td');
+    signal.textContent = formatHours(craft.oneWaySignalHours, lang);
+    const status = document.createElement('td');
+    status.textContent = craft.status === 'active'
+      ? t('escaping.status.active')
+      : t('escaping.status.lost').replace('{year}', craft.lastContactYear);
+    tr.append(name, dist, signal, status);
+    frag.appendChild(tr);
+  });
+  body.replaceChildren(frag);
+  const asOf = document.getElementById('escaping-asof');
+  if (asOf && data.date) {
+    asOf.textContent = t('escaping.asOf').replace('{date}', data.date);
+  }
+}
+
 function renderCompareAll() {
   renderCompare();
   renderFartherViz();
   renderDistanceBetween();
+  renderEscaping();
 }
 
 document.addEventListener('langchange', renderCompareAll);
