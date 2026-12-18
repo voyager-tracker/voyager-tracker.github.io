@@ -1,5 +1,5 @@
 {
-  "seo.title": "航海家1號與2號即時追蹤｜Voyager 現在在哪裡？",
+  "seo.title": "航海家1號現在在哪裡？即時距離追蹤｜Voyager 1 & 2",
   "nav.brand": "VOYAGER",
   "nav.brandSub": "航海家 1 + 2",
   "nav.mission": "任務簡介",
@@ -38,7 +38,7 @@
   "loading.ready": "追蹤系統就緒",
   "loading.estimated": "估算追蹤模式啟動中",
   "tracker.heading": "深空即時追蹤",
-  "tracker.sub": "位置為根據 NASA 最新官方資料推算之估算值，詳見資料方法論。",
+  "tracker.sub": "航海家1號現在在哪裡？以下位置為根據 NASA 最新官方資料推算之估算值，詳見資料方法論。",
   "tracker.distanceEarth": "距離地球",
   "tracker.distanceSun": "距離太陽",
   "tracker.speed": "速度（相對太陽）",
@@ -274,5 +274,10 @@
   "constellation.Mic": "顯微鏡座",
   "constellation.Sct": "盾牌座",
   "constellation.Aql": "天鷹座",
-  "constellation.Lib": "天秤座"
+  "constellation.Lib": "天秤座",
+  "chart.heading": "它們飛了多遠？",
+  "chart.sub": "自 1980 年起距地球的估算距離，以各太空船的逃逸速率推算。早期行星飛越已簡化——這是估算值，不是精密星曆。",
+  "chart.axisY": "距地球距離（天文單位）",
+  "chart.axisX": "年份",
+  "chart.aria": "航海家1號與2號距地球估算距離折線圖（天文單位），1980 至 2035 年"
 }

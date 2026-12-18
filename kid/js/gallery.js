@@ -87,13 +87,7 @@ function renderGalleryGrid() {
     creditSpan.className = 'gallery-credit';
     creditSpan.textContent = `${t('gallery.credit')}: ${g.credit}`;
 
-    const link = document.createElement('a');
-    link.href = nasaImageUrl(g.id, 'orig');
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = `${t('gallery.viewFull')} ↗`;
-
-    cap.append(titleSpan, creditSpan, link);
+    cap.append(titleSpan, creditSpan);
     fig.append(img, cap);
     frag.appendChild(fig);
   });

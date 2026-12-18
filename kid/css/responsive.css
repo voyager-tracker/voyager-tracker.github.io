@@ -49,3 +49,10 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+@media (max-width: 640px) {
+  .kid-ladder { gap: 6px; }
+  .ladder-step__label { font-size: 0.82rem; }
+  .ladder-step__note { font-size: 0.72rem; }
+  .kid-more summary { font-size: 1rem; }
+}

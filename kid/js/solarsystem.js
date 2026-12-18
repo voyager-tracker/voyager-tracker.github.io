@@ -71,7 +71,9 @@ function drawSolarSystem() {
   ctx.arc(sunPos.x, sunPos.y, 9, 0, Math.PI * 2);
   ctx.fill();
 
-  PLANETS.forEach((p) => {
+  // Planet labels alternate above/below their dot and are clamped inside
+  // the canvas so the clustered inner-planet labels do not overlap.
+  PLANETS.forEach((p, i) => {
     const r = ssRadius(p.au, maxR, solarState.scaleMode);
     const pos = polar(cx, cy, r, PLANET_ANGLE_DEG);
     ctx.fillStyle = '#8fb4e0';
@@ -80,7 +82,11 @@ function drawSolarSystem() {
     ctx.fill();
     ctx.fillStyle = 'rgba(225,238,255,0.88)';
     ctx.font = `10px ${CANVAS_MONO_FONT}`;
-    ctx.fillText(p['name_' + lang] || p.name_en, pos.x + 6, pos.y - 6);
+    const label = p['name_' + lang] || p.name_en;
+    const labelW = ctx.measureText(label).width;
+    const lx = Math.max(4, Math.min(cssW - labelW - 4, pos.x + 6));
+    const ly = i % 2 === 0 ? pos.y - 8 : pos.y + 16;
+    ctx.fillText(label, lx, Math.max(12, Math.min(cssH - 4, ly)));
   });
 
   function drawVoyager(v, est, angle) {
@@ -102,7 +108,11 @@ function drawSolarSystem() {
     ctx.stroke();
     ctx.fillStyle = v.color;
     ctx.font = `bold 11px ${CANVAS_MONO_FONT}`;
-    ctx.fillText(v.name[lang] || v.name.en, pos.x + 8, pos.y + 4);
+    const vLabel = v.name[lang] || v.name.en;
+    const vLabelW = ctx.measureText(vLabel).width;
+    // Flip the label to the left of the dot near the right edge.
+    const vx = pos.x + 8 + vLabelW > cssW - 4 ? pos.x - vLabelW - 8 : pos.x + 8;
+    ctx.fillText(vLabel, Math.max(4, vx), Math.max(12, Math.min(cssH - 4, pos.y + 4)));
     return pos;
   }
   drawVoyager(v1, e1, V1_ANGLE_DEG);

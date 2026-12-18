@@ -29,12 +29,9 @@ function renderGoldenRecordAndPBD() {
       ul.appendChild(li);
     });
 
-    const a = document.createElement('a');
+    const a = document.createElement('p');
     a.className = 'text-link';
-    a.href = gr.sourceUrl || '#';
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = `${gr.source || 'NASA'} ↗`;
+    a.textContent = gr.source || 'NASA';
 
     grContainer.replaceChildren(lead, ul, a);
   }
@@ -73,12 +70,9 @@ function renderGoldenRecordAndPBD() {
     const summary = document.createElement('p');
     summary.textContent = contentField(pbd, lang, 'summary');
 
-    const link = document.createElement('a');
+    const link = document.createElement('p');
     link.className = 'text-link';
-    link.href = pbd.sourceUrl || '#';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = `${pbd.source || 'NASA'} ↗`;
+    link.textContent = pbd.source || 'NASA';
 
     textWrap.append(quote, summary, link);
     pbdContainer.replaceChildren(fig, textWrap);
@@ -93,11 +87,8 @@ function renderSources() {
     const frag = document.createDocumentFragment();
     (items || []).forEach((s) => {
       const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = s.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = `${s.name} ↗`;
+      const a = document.createElement('span');
+      a.textContent = s.name;
       li.appendChild(a);
       frag.appendChild(li);
     });

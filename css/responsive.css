@@ -52,3 +52,11 @@
   .milestones__list, .milestones__return { font-size: 0.85rem; }
   .share-row { gap: 6px; }
 }
+
+@media (max-width: 768px) {
+  .chart-card { padding: 12px 8px; }
+  .section-kicker { letter-spacing: 0.18em; }
+  .hero-live-card__distance { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .navbar__right { gap: 8px; }
+  .live-badge { display: none; }
+}

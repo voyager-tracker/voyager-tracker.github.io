@@ -21,18 +21,20 @@
 <meta property="og:title" content="Voyager 1 & 2 for Kids | Where Are They Right Now? 🚀">
 <meta property="og:description" content="A fun space adventure for kids — follow Voyager 1 and Voyager 2 with simple facts, cool pictures, and a live tracker based on real NASA data.">
 <meta property="og:url" content="https://voyager-tracker.github.io/kid/">
-<meta property="og:image" content="https://images-assets.nasa.gov/image/PIA26353/PIA26353~orig.jpg">
+<meta property="og:image" content="https://voyager-tracker.github.io/kid/images/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Voyager 1 and Voyager 2 for kids — meet the space twins">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Voyager 1 & 2 for Kids">
 <meta name="twitter:description" content="A fun space adventure for kids — follow Voyager 1 and Voyager 2 with simple facts, cool pictures, and a live tracker based on real NASA data.">
-<meta name="twitter:image" content="https://images-assets.nasa.gov/image/PIA26353/PIA26353~orig.jpg">
+<meta name="twitter:image" content="https://voyager-tracker.github.io/kid/images/og/og-en.png">
+<meta name="twitter:image:alt" content="Voyager 1 and Voyager 2 for kids — meet the space twins">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261219b">
-<link rel="stylesheet" href="css/responsive.css?v=20261219b">
-<link rel="stylesheet" href="css/animations.css?v=20261219b">
+<link rel="preload" href="fonts/baloo-2-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261219c">
+<link rel="stylesheet" href="css/responsive.css?v=20261219c">
+<link rel="stylesheet" href="css/animations.css?v=20261219c">
 
 
 <script type="application/ld+json">
@@ -103,7 +105,7 @@
       <button class="lang-toggle-btn" data-lang="ja" type="button">日本語</button>
     </div>
     <a class="edition-toggle" href="../">🔭 Full Site</a>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">☰</button>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
   </div>
 </header>
 
@@ -116,8 +118,8 @@
       <p class="kid-hero__question" data-i18n="hero.question">Where Are They Right Now?</p>
 
       <div class="mascot-stage">
-        <div class="mascot-card">
-          <div class="mascot-speech" id="hero-speech-v1">Hi from way out here!</div>
+        <button type="button" class="mascot-card mascot-btn" data-craft="voyager1" aria-label="Voyager 1">
+          <span class="mascot-speech" id="hero-speech-v1">Hi from way out here!</span>
           <svg class="mascot-svg mascot-svg--v1" viewBox="0 0 160 150" aria-hidden="true">
             <line x1="80" y1="90" x2="142" y2="128" stroke="#9ef7e8" stroke-width="5" stroke-linecap="round"/>
             <line x1="80" y1="90" x2="22" y2="128" stroke="#ffd43b" stroke-width="5" stroke-linecap="round"/>
@@ -134,7 +136,7 @@
             <circle cx="103" cy="92" r="5" fill="#ff8fb3" opacity="0.7"/>
           </svg>
           <span class="mascot-label mascot-label--v1">🛰️ VOYAGER 1</span>
-        </div>
+        </button>
 
         <svg class="mascot-sun" viewBox="0 0 110 110" aria-hidden="true">
           <circle cx="55" cy="55" r="34" fill="#ffd43b" stroke="#ff9f43" stroke-width="5"/>
@@ -143,8 +145,8 @@
           <path d="M46 62 Q55 70 64 62" fill="none" stroke="#5c2d00" stroke-width="3.5" stroke-linecap="round"/>
         </svg>
 
-        <div class="mascot-card">
-          <div class="mascot-speech" id="hero-speech-v2">I visited 4 giant planets!</div>
+        <button type="button" class="mascot-card mascot-btn" data-craft="voyager2" aria-label="Voyager 2">
+          <span class="mascot-speech" id="hero-speech-v2">I visited 4 giant planets!</span>
           <svg class="mascot-svg mascot-svg--v2" viewBox="0 0 160 150" aria-hidden="true">
             <line x1="80" y1="90" x2="142" y2="128" stroke="#ffd43b" stroke-width="5" stroke-linecap="round"/>
             <line x1="80" y1="90" x2="22" y2="128" stroke="#ff8fb3" stroke-width="5" stroke-linecap="round"/>
@@ -161,7 +163,7 @@
             <circle cx="103" cy="92" r="5" fill="#ff5488" opacity="0.6"/>
           </svg>
           <span class="mascot-label mascot-label--v2">🛰️ VOYAGER 2</span>
-        </div>
+        </button>
       </div>
 
       <nav class="chapter-bar" id="kid-chapter-bar" aria-label="Adventure chapters"></nav>
@@ -175,6 +177,8 @@
       <p class="section-sub" data-i18n="tracker.sub">Real NASA numbers updated live so you can see where both spacecraft are right now!</p>
       <div class="tracker-grid" id="tracker-cards"></div>
       <div class="kid-distance-box" id="kid-distance-fun"></div>
+      <div class="kid-ladder-box" id="kid-distance-ladder"></div>
+      <div class="kid-more" data-more="distance"></div>
     </div>
   </section>
 
@@ -184,6 +188,7 @@
       <h2 class="section-heading" id="kid-signal-title">📡 Beep! Send a Message to Voyager!</h2>
       <p class="section-sub" id="kid-signal-sub">Pick a spacecraft and press the big button to send a radio "Hello!" at the speed of light.</p>
       <div class="signal-game-card" id="kid-signal-game"></div>
+      <div class="kid-more" data-more="signal"></div>
     </div>
   </section>
 
@@ -211,11 +216,6 @@
         <span><span class="legend-dot" style="background:#ffb84f"></span><span data-i18n="solar.legendV2">Voyager 2</span></span>
       </div>
       <p class="scale-note" data-i18n="solar.notToScale"></p>
-      <a class="solar-eyes-link" href="https://eyes.nasa.gov/apps/solar-system/" target="_blank" rel="noopener noreferrer" data-i18n="solar.eyesLink">Explore NASA Eyes on the Solar System →</a>
-      <div class="eyes-embed" id="eyes-embed">
-        <button type="button" class="eyes-embed__load-btn" id="eyes-embed-load" data-i18n="solar.eyesLoad">Load the live 3D model (NASA Eyes)</button>
-        <p class="eyes-embed__note" data-i18n="solar.eyesLoadNote"></p>
-      </div>
 
       <div class="kid-race-box" id="timeline">
         <h3 class="section-heading" data-i18n="farther.heading">🏁 WHO IS FARTHER?</h3>
@@ -241,6 +241,7 @@
           <circle cx="80" cy="80" r="7" fill="#1f2354"/>
         </svg>
         <div id="golden-record-content"></div>
+        <div class="kid-more" data-more="golden"></div>
       </div>
 
       <h2 class="section-heading" data-i18n="pbd.heading">💙 PALE BLUE DOT</h2>
@@ -336,16 +337,16 @@
   <p data-i18n="footer.copyright">© 2026 Voyager Tracker</p>
 </footer>
 
-<script src="js/astronomy.js?v=20261219b" defer></script>
-<script src="js/i18n.js?v=20261219b" defer></script>
-<script src="js/data.js?v=20261219b" defer></script>
-<script src="js/tracker.js?v=20261219b" defer></script>
-<script src="js/compare.js?v=20261219b" defer></script>
-<script src="js/timeline.js?v=20261219b" defer></script>
-<script src="js/solarsystem.js?v=20261219b" defer></script>
-<script src="js/gallery.js?v=20261219b" defer></script>
-<script src="js/content.js?v=20261219b" defer></script>
-<script src="js/kid-adventure.js?v=20261219b" defer></script>
-<script src="js/app.js?v=20261219b" defer></script>
+<script src="js/astronomy.js?v=20261219c" defer></script>
+<script src="js/i18n.js?v=20261219c" defer></script>
+<script src="js/data.js?v=20261219c" defer></script>
+<script src="js/tracker.js?v=20261219c" defer></script>
+<script src="js/compare.js?v=20261219c" defer></script>
+<script src="js/timeline.js?v=20261219c" defer></script>
+<script src="js/solarsystem.js?v=20261219c" defer></script>
+<script src="js/gallery.js?v=20261219c" defer></script>
+<script src="js/content.js?v=20261219c" defer></script>
+<script src="js/kid-adventure.js?v=20261219c" defer></script>
+<script src="js/app.js?v=20261219c" defer></script>
 </body>
 </html>

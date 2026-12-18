@@ -1,5 +1,5 @@
 {
-  "seo.title": "Rastreador de Voyager 1 y Voyager 2 | ¿Dónde están ahora?",
+  "seo.title": "¿Dónde está la Voyager 1 ahora? Rastreador en vivo Voyager 1 y 2",
   "nav.brand": "VOYAGER",
   "nav.brandSub": "1 + 2",
   "nav.mission": "Misión",
@@ -38,7 +38,7 @@
   "loading.ready": "SISTEMA DE SEGUIMIENTO LISTO",
   "loading.estimated": "SEGUIMIENTO ESTIMADO ACTIVO",
   "tracker.heading": "RASTREADOR DE ESPACIO PROFUNDO EN VIVO",
-  "tracker.sub": "Las posiciones son estimaciones calculadas proyectadas a partir de los últimos datos oficiales de la NASA. Ver Metodología.",
+  "tracker.sub": "¿Dónde está la Voyager 1 ahora? Las posiciones siguientes son estimaciones calculadas a partir de los últimos datos oficiales de la NASA. Ver Metodología.",
   "tracker.distanceEarth": "Distancia a la Tierra",
   "tracker.distanceSun": "Distancia al Sol",
   "tracker.speed": "Velocidad (heliocéntrica)",
@@ -274,5 +274,10 @@
   "constellation.Mic": "Microscopio",
   "constellation.Sct": "Escudo",
   "constellation.Aql": "Águila",
-  "constellation.Lib": "Libra"
+  "constellation.Lib": "Libra",
+  "chart.heading": "¿CUÁNTO HAN VOLADO?",
+  "chart.sub": "Distancia estimada a la Tierra desde 1980, proyectada con la velocidad de escape de cada nave. Los primeros sobrevuelos planetarios están simplificados: es una estimación, no una efeméride de precisión.",
+  "chart.axisY": "Distancia a la Tierra (UA)",
+  "chart.axisX": "Año",
+  "chart.aria": "Gráfico de líneas de la distancia estimada de Voyager 1 y Voyager 2 a la Tierra en UA, de 1980 a 2035"
 }

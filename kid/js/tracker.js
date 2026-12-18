@@ -80,11 +80,8 @@ function sourceBadge(typeKey, source, sourceUrl, date) {
   });
 
   if (sourceUrl) {
-    const a = document.createElement('a');
-    a.href = sourceUrl;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = 'nasa.gov ↗';
+    const a = document.createElement('p');
+    a.textContent = 'nasa.gov';
     pop.appendChild(a);
   }
 
@@ -266,7 +263,7 @@ function renderMissionUpdates() {
       <time>${u.date}</time>
       <h3>${pickLang(u, lang, 'title')}</h3>
       <p>${pickLang(u, lang, 'summary')}</p>
-      <a href="${u.sourceUrl}" target="_blank" rel="noopener noreferrer">${u.source} ↗</a>
+      <p class="update-source">${u.source}</p>
     `;
     container.appendChild(item);
   });

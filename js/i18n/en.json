@@ -1,5 +1,5 @@
 {
-  "seo.title": "Voyager 1 & Voyager 2 Tracker | Where Are They Now?",
+  "seo.title": "Where Is Voyager 1 Now? Voyager 1 & 2 Live Tracker",
   "nav.brand": "VOYAGER",
   "nav.brandSub": "1 + 2",
   "nav.mission": "Mission",
@@ -38,7 +38,7 @@
   "loading.ready": "TRACKING SYSTEM READY",
   "loading.estimated": "ESTIMATED TRACKING ACTIVE",
   "tracker.heading": "LIVE DEEP SPACE TRACKER",
-  "tracker.sub": "Positions are calculated estimates projected from the latest official NASA data. See Methodology.",
+  "tracker.sub": "Where is Voyager 1 now? Positions below are calculated estimates projected from the latest official NASA data. See Methodology.",
   "tracker.distanceEarth": "Distance from Earth",
   "tracker.distanceSun": "Distance from Sun",
   "tracker.speed": "Speed (heliocentric)",
@@ -274,5 +274,10 @@
   "constellation.Mic": "Microscopium",
   "constellation.Sct": "Scutum",
   "constellation.Aql": "Aquila",
-  "constellation.Lib": "Libra"
+  "constellation.Lib": "Libra",
+  "chart.heading": "HOW FAR HAVE THEY FLOWN?",
+  "chart.sub": "Estimated distance from Earth since 1980, projected with each spacecraft's escape rate. The early planet flybys are simplified — this is an estimate, not a precision ephemeris.",
+  "chart.axisY": "Distance from Earth (AU)",
+  "chart.axisX": "Year",
+  "chart.aria": "Line chart of Voyager 1 and Voyager 2 estimated distance from Earth in AU, 1980 to 2035"
 }

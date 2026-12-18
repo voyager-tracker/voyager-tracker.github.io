@@ -4,8 +4,8 @@
 <script>window.SITE_LANG = 'zh';</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>航海家1號與2號即時追蹤｜Voyager 現在在哪裡？</title>
-<meta name="description" content="同時追蹤航海家1號與航海家2號：即時估算距地球與太陽的距離、速度、訊號延遲、星際空間狀態，以及來自NASA的航海家任務官方資料。">
+<title>航海家1號現在在哪裡？即時距離追蹤｜Voyager 1 & 2</title>
+<meta name="description" content="航海家1號現在在哪裡、距離地球多遠？同時追蹤航海家1號與2號的即時估算距離、速度與訊號延遲，資料來自 NASA 官方。">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://voyager-tracker.github.io/zh/">
 <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
@@ -18,18 +18,25 @@
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="航海家1號與2號即時追蹤｜Voyager 現在在哪裡？">
+<meta property="og:title" content="航海家1號現在在哪裡？即時距離追蹤｜Voyager 1 & 2">
 <meta property="og:description" content="同時追蹤航海家1號與2號 — 距離、速度、訊號延遲與星際空間狀態，資料主要來自NASA官方。">
 <meta property="og:url" content="https://voyager-tracker.github.io/zh/">
-<meta property="og:image" content="https://images-assets.nasa.gov/image/PIA26353/PIA26353~orig.jpg">
+<meta property="og:image" content="https://voyager-tracker.github.io/images/og/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="航海家1號與2號即時追蹤——它們現在在哪裡？">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="航海家1號與2號即時追蹤">
+<meta name="twitter:title" content="航海家1號現在在哪裡？即時距離追蹤｜Voyager 1 & 2">
 <meta name="twitter:description" content="同時追蹤航海家1號與2號 — 距離、速度、訊號延遲與星際空間狀態，資料主要來自NASA官方。">
-<meta name="twitter:image" content="https://images-assets.nasa.gov/image/PIA26353/PIA26353~orig.jpg">
+<meta name="twitter:image" content="https://voyager-tracker.github.io/images/og/og-zh.png">
+<meta name="twitter:image:alt" content="航海家1號與2號即時追蹤——它們現在在哪裡？">
 
-<link rel="stylesheet" href="../css/style.css?v=20261219b">
-<link rel="stylesheet" href="../css/responsive.css?v=20261219b">
-<link rel="stylesheet" href="../css/animations.css?v=20261219b">
+<link rel="preload" href="../fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../vendor/uPlot.min.css?v=20261219c">
+<link rel="stylesheet" href="../css/style.css?v=20261219c">
+<link rel="stylesheet" href="../css/responsive.css?v=20261219c">
+<link rel="stylesheet" href="../css/animations.css?v=20261219c">
 
 <!-- Google AdSense: Auto ads (Google automatically selects ad placement) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1512317781873771"
@@ -151,8 +158,8 @@
       <button class="lang-toggle-btn" data-lang="es" type="button">ES</button>
       <button class="lang-toggle-btn" data-lang="ja" type="button">日本語</button>
     </div>
-    <a class="edition-toggle" href="../kid/zh/">🧒 兒童版</a>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">☰</button>
+    <a class="edition-toggle" href="../kid/zh/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg> 兒童版</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
   </div>
 </header>
 
@@ -188,11 +195,11 @@
     <div class="hero-actions">
       <a class="hero-cta" href="#tracker" data-i18n="hero.cta">See live distances ↓</a>
       <div class="share-row" role="group" data-i18n-attr="aria-label:share.label" aria-label="Share">
-        <span class="share-row__label" data-i18n="share.label">Share</span>
+        <span class="share-row__label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><span data-i18n="share.label">Share</span></span>
         <a class="share-btn" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">X</a>
         <a class="share-btn" id="share-facebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer">Facebook</a>
         <a class="share-btn" id="share-line" href="https://social-plugins.line.me/lineit/share" target="_blank" rel="noopener noreferrer">LINE</a>
-        <button class="share-btn" id="share-copy" type="button" data-i18n="share.copy">Copy link</button>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i18n="share.copy">Copy link</span></button>
         <span class="share-feedback" id="share-feedback" aria-live="polite"></span>
       </div>
     </div>
@@ -216,33 +223,46 @@
 
   <!-- MISSION / TRACKER -->
   <section class="section reveal" id="mission">
+    <p class="section-kicker" aria-hidden="true">01 / TRACKER</p>
     <h2 class="section-heading" id="tracker" data-i18n="tracker.heading">LIVE DEEP SPACE TRACKER</h2>
     <p class="section-sub" data-i18n="tracker.sub">Positions are calculated estimates projected from the latest official NASA data. See Methodology.</p>
     <div class="tracker-grid" id="tracker-cards"></div>
   </section>
 
   <!-- ODOMETERS -->
-  <section class="section section--alt reveal">
+  <section class="section section--alt reveal section--left">
+    <p class="section-kicker" aria-hidden="true">02 / ODOMETERS</p>
     <h2 class="section-heading" data-i18n="odometer.heading">COSMIC ODOMETERS</h2>
     <p class="section-sub" data-i18n="odometer.sub">Distance from Earth, updated live from an official NASA baseline + calculated velocity — not raw NASA telemetry.</p>
     <div class="odometer-grid" id="odometer-cards"></div>
   </section>
 
+<!-- DISTANCE CHART -->
+  <section class="section reveal" id="distance-chart-section">
+    <p class="section-kicker" aria-hidden="true">03 / DISTANCE CHART</p>
+    <h2 class="section-heading" data-i18n="chart.heading">HOW FAR HAVE THEY FLOWN?</h2>
+    <p class="section-sub" data-i18n="chart.sub">Estimated distance from Earth since 1980, projected with each spacecraft's escape rate. The early planet flybys are simplified — this is an estimate, not a precision ephemeris.</p>
+    <div class="chart-card"><div id="distance-chart"></div></div>
+  </section>
+
   <!-- WHO IS FARTHER -->
-  <section class="section reveal">
+  <section class="section reveal section--left">
+    <p class="section-kicker" aria-hidden="true">04 / WHO IS FARTHER</p>
     <h2 class="section-heading" data-i18n="farther.heading">WHO IS FARTHER?</h2>
     <div id="farther-viz"></div>
   </section>
 
   <!-- DISTANCE BETWEEN -->
   <section class="section section--alt reveal">
+    <p class="section-kicker" aria-hidden="true">05 / SEPARATION</p>
     <h2 class="section-heading" data-i18n="between.heading">DISTANCE BETWEEN VOYAGERS</h2>
     <p class="section-sub" data-i18n="between.sub">Straight-line distance between the two spacecraft, from a simplified 3D geometric model (not a precision ephemeris).</p>
     <div class="between-values" id="between-values"></div>
   </section>
 
   <!-- SOLAR SYSTEM -->
-  <section class="section reveal">
+  <section class="section reveal section--left">
+    <p class="section-kicker" aria-hidden="true">06 / SOLAR SYSTEM MAP</p>
     <h2 class="section-heading" data-i18n="solar.heading">WHERE ARE THEY?</h2>
     <p class="section-sub" data-i18n="solar.sub">An educational companion to NASA's official 3D tools — not a replacement for them.</p>
     <div class="solar-controls">
@@ -273,6 +293,7 @@
 
   <!-- JOURNEYS -->
   <section class="section section--alt reveal">
+    <p class="section-kicker" aria-hidden="true">07 / TRAJECTORIES</p>
     <h2 class="section-heading" data-i18n="journeys.heading">THEIR JOURNEYS ARE DIFFERENT</h2>
     <div class="journeys-diagram">
       <div class="journey-path"><span class="journey-arrow journey-arrow--v1">↗</span><strong>VOYAGER 1</strong><span data-i18n="journeys.v1">North of the ecliptic</span></div>
@@ -282,7 +303,7 @@
   </section>
 
   <!-- TRAJECTORIES -->
-  <section class="section reveal">
+  <section class="section reveal section--left">
     <div class="trajectory-grid">
       <div class="trajectory-card" style="--accent:#4fd1ff">
         <h3 data-i18n="traj.v1.heading">Voyager 1 Trajectory</h3>
@@ -297,6 +318,7 @@
 
   <!-- COMPARE -->
   <section class="section section--alt reveal" id="compare">
+    <p class="section-kicker" aria-hidden="true">08 / COMPARE</p>
     <h2 class="section-heading" data-i18n="compare.heading">VOYAGER 1 vs VOYAGER 2</h2>
     <div class="compare-table-wrap">
       <table class="compare-table">
@@ -307,7 +329,8 @@
   </section>
 
   <!-- ESCAPING SPACECRAFT -->
-  <section class="section reveal" id="escaping">
+  <section class="section reveal section--left" id="escaping">
+    <p class="section-kicker" aria-hidden="true">09 / ESCAPING SPACECRAFT</p>
     <h2 class="section-heading" data-i18n="escaping.heading">五艘正在離開太陽系的太空船</h2>
     <p class="section-sub" data-i18n="escaping.sub">只有五艘太空船正沿著逃逸軌道離開太陽系。距離取自 JPL Horizons；已失聯的先鋒號位置為推算值，並非量測值。</p>
     <div class="compare-table-wrap">
@@ -326,6 +349,7 @@
 
   <!-- TIMELINE -->
   <section class="section reveal" id="timeline">
+    <p class="section-kicker" aria-hidden="true">10 / TIMELINE</p>
     <h2 class="section-heading" data-i18n="timeline.heading">VOYAGER TIMELINE</h2>
     <div class="timeline-wrap">
       <div class="timeline-row" id="timeline-v1"></div>
@@ -334,7 +358,8 @@
   </section>
 
   <!-- SIGNAL DELAY -->
-  <section class="section section--alt reveal">
+  <section class="section section--alt reveal section--left">
+    <p class="section-kicker" aria-hidden="true">11 / SIGNAL DELAY</p>
     <h2 class="section-heading" data-i18n="signal.heading">SIGNAL DELAY</h2>
     <p class="signal-formula" data-i18n="signal.formula">signalDelay = distance ÷ speed of light</p>
     <div class="signal-grid" id="signal-values"></div>
@@ -343,6 +368,7 @@
 
   <!-- DSN -->
   <section class="section reveal">
+    <p class="section-kicker" aria-hidden="true">12 / DEEP SPACE NETWORK</p>
     <h2 class="section-heading" data-i18n="dsn.heading">DEEP SPACE NETWORK</h2>
     <p class="section-sub" data-i18n="dsn.sub">NASA communicates with both Voyagers via the Deep Space Network (DSN).</p>
     <p class="dsn-diagram">VOYAGER → DEEP SPACE → EARTH → DSN</p>
@@ -354,7 +380,8 @@
   </section>
 
   <!-- SCIENCE -->
-  <section class="section section--alt reveal" id="science">
+  <section class="section section--alt reveal section--left" id="science">
+    <p class="section-kicker" aria-hidden="true">13 / INSTRUMENTS</p>
     <h2 class="section-heading" data-i18n="science.heading">SCIENCE INSTRUMENTS</h2>
     <p class="section-sub" data-i18n="science.sub">The Voyager twins originally carried 11 science instruments each. Status below reflects the latest official NASA information — not assumed.</p>
     <figure class="spacecraft-figure">
@@ -369,6 +396,7 @@
 
   <!-- POWER -->
   <section class="section reveal">
+    <p class="section-kicker" aria-hidden="true">14 / POWER</p>
     <h2 class="section-heading" data-i18n="power.heading">POWER SYSTEM</h2>
     <p class="section-sub" data-i18n="power.sub">Each spacecraft is powered by Radioisotope Thermoelectric Generators (RTGs), which convert heat from decaying plutonium-238 into electricity.</p>
     <p class="section-sub" data-i18n="power.decline">Combined RTG output declines by about 4 watts per year, requiring the mission team to progressively power down instruments.</p>
@@ -382,32 +410,36 @@
   </section>
 
   <!-- MISSION STATUS -->
-  <section class="section section--alt reveal">
+  <section class="section section--alt reveal section--left">
+    <p class="section-kicker" aria-hidden="true">15 / MISSION STATUS</p>
     <h2 class="section-heading" data-i18n="status.heading">MISSION STATUS</h2>
     <div class="status-grid" id="status-cards"></div>
   </section>
 
   <!-- MISSION UPDATES -->
   <section class="section reveal">
+    <p class="section-kicker" aria-hidden="true">16 / MISSION UPDATES</p>
     <h2 class="section-heading" data-i18n="updates.heading">MISSION UPDATES</h2>
     <p class="section-sub" data-i18n="updates.sub">Latest official NASA updates about the Voyager mission.</p>
     <div class="updates-list" id="updates-list"></div>
   </section>
 
   <!-- GOLDEN RECORD -->
-  <section class="section section--alt reveal" id="golden-record">
+  <section class="section section--alt reveal section--left" id="golden-record">
+    <p class="section-kicker" aria-hidden="true">17 / GOLDEN RECORD</p>
     <h2 class="section-heading" data-i18n="golden.heading">THE GOLDEN RECORD</h2>
     <div class="glass-card" id="golden-record-content"></div>
   </section>
 
   <!-- PALE BLUE DOT -->
   <section class="section reveal">
+    <p class="section-kicker" aria-hidden="true">18 / PALE BLUE DOT</p>
     <h2 class="section-heading" data-i18n="pbd.heading">PALE BLUE DOT</h2>
     <div class="pbd-block" id="pale-blue-dot-content"></div>
   </section>
 
   <!-- DETAIL PAGES -->
-  <section class="section section--alt reveal">
+  <section class="section section--alt reveal section--left">
     <div class="detail-grid">
       <div class="glass-card" id="detail-v1"></div>
       <div class="glass-card" id="detail-v2"></div>
@@ -416,13 +448,15 @@
 
   <!-- GALLERY -->
   <section class="section reveal" id="gallery">
+    <p class="section-kicker" aria-hidden="true">19 / GALLERY</p>
     <h2 class="section-heading" data-i18n="gallery.heading">VOYAGER GALLERY</h2>
     <div class="gallery-filters" id="gallery-filters"></div>
     <div class="gallery-grid" id="gallery-grid"></div>
   </section>
 
   <!-- FAQ -->
-  <section class="section reveal" id="faq">
+  <section class="section reveal section--left" id="faq">
+    <p class="section-kicker" aria-hidden="true">20 / FAQ</p>
     <h2 class="section-heading" data-i18n="faq.heading">FREQUENTLY ASKED QUESTIONS</h2>
     <div class="faq-list">
       <article class="faq-item">
@@ -450,19 +484,21 @@
 
   <!-- EMBED -->
   <section class="section section--alt reveal" id="embed">
+    <p class="section-kicker" aria-hidden="true">21 / EMBED</p>
     <h2 class="section-heading" data-i18n="embed.heading">把追蹤小工具嵌入你的網站</h2>
     <p class="section-sub" data-i18n="embed.sub">用這段 iframe 程式碼，把輕量的航海家即時距離小工具加到你的網頁：</p>
     <div class="embed-box">
       <textarea id="embed-snippet" readonly aria-label="iframe embed code"></textarea>
       <div class="embed-actions">
-        <button class="share-btn" id="embed-copy" type="button" data-i18n="embed.copy">複製程式碼</button>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i18n="embed.copy">複製程式碼</button>
         <span class="share-feedback" id="embed-feedback" aria-live="polite"></span>
       </div>
     </div>
   </section>
 
   <!-- RECOMMENDED SITES -->
-  <section class="section reveal" id="recommended">
+  <section class="section reveal section--left" id="recommended">
+    <p class="section-kicker" aria-hidden="true">22 / RECOMMENDED SITES</p>
     <h2 class="section-heading" data-i18n="recommended.heading">推薦網站</h2>
     <p class="section-sub" data-i18n="recommended.sub">其他追蹤航海家號的地方，從 NASA 官方工具、獨立追蹤站到業餘無線電愛好者。</p>
     <div class="recommended-grid">
@@ -496,6 +532,7 @@
 
   <!-- METHODOLOGY -->
   <section class="section section--alt reveal">
+    <p class="section-kicker" aria-hidden="true">23 / METHODOLOGY</p>
     <h2 class="section-heading" data-i18n="methodology.heading">DATA & METHODOLOGY</h2>
     <div class="methodology-grid">
       <div class="methodology-card"><h3 data-i18n="methodology.official.title">Official</h3><p data-i18n="methodology.official.body">—</p></div>
@@ -511,7 +548,8 @@
   </section>
 
   <!-- SOURCES -->
-  <section class="section reveal" id="sources">
+  <section class="section reveal section--left" id="sources">
+    <p class="section-kicker" aria-hidden="true">24 / DATA SOURCES</p>
     <h2 class="section-heading" data-i18n="sources.heading">DATA SOURCES</h2>
     <div class="sources-grid">
       <div>
@@ -539,17 +577,19 @@
   <p data-i18n="sources.credit">資料來源：NASA/JPL Horizons 星曆 · NASA/JPL DSN Now · NASA Voyager Stories。圖片：NASA/JPL-Caltech。</p>
 </footer>
 
-<script src="../js/astronomy.js?v=20261219b" defer></script>
-<script src="../js/i18n.js?v=20261219b" defer></script>
-<script src="../js/data.js?v=20261219b" defer></script>
-<script src="../js/tracker.js?v=20261219b" defer></script>
-<script src="../js/compare.js?v=20261219b" defer></script>
-<script src="../js/timeline.js?v=20261219b" defer></script>
-<script src="../js/solarsystem.js?v=20261219b" defer></script>
-<script src="../js/gallery.js?v=20261219b" defer></script>
-<script src="../js/content.js?v=20261219b" defer></script>
-<script src="../js/hero.js?v=20261219b" defer></script>
-<script src="../js/dsn.js?v=20261219b" defer></script>
-<script src="../js/app.js?v=20261219b" defer></script>
+<script src="../js/astronomy.js?v=20261219c" defer></script>
+<script src="../js/i18n.js?v=20261219c" defer></script>
+<script src="../js/data.js?v=20261219c" defer></script>
+<script src="../js/tracker.js?v=20261219c" defer></script>
+<script src="../js/compare.js?v=20261219c" defer></script>
+<script src="../js/timeline.js?v=20261219c" defer></script>
+<script src="../js/solarsystem.js?v=20261219c" defer></script>
+<script src="../js/gallery.js?v=20261219c" defer></script>
+<script src="../js/content.js?v=20261219c" defer></script>
+<script src="../js/hero.js?v=20261219c" defer></script>
+<script src="../js/dsn.js?v=20261219c" defer></script>
+<script src="../vendor/uPlot.iife.min.js?v=20261219c" defer></script>
+<script src="../js/chart.js?v=20261219c" defer></script>
+<script src="../js/app.js?v=20261219c" defer></script>
 </body>
 </html>

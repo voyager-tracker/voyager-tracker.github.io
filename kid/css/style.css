@@ -1,3 +1,21 @@
+/* Self-hosted Baloo 2 (Fontsource, OFL-1.1; see kid/fonts/LICENSE-Baloo2.txt).
+   Latin subset only — CJK falls back to system rounded/system fonts. */
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('../fonts/baloo-2-latin-600-normal.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('../fonts/baloo-2-latin-700-normal.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('../fonts/baloo-2-latin-800-normal.woff2') format('woff2');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+
 /* ============ Voyager Tracker — Kid Edition ("Playful Space Storybook") ============ */
 
 :root {
@@ -30,8 +48,8 @@
   --shadow-toy: 0 7px 0 rgba(31, 35, 84, 0.14), 0 14px 24px rgba(31, 35, 84, 0.08);
   --shadow-btn: 0 5px 0 rgba(31, 35, 84, 0.25);
 
-  --font-display: 'Baloo 2', 'Nunito', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
-  --font-sans: 'Nunito', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-display: 'Baloo 2', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+  --font-sans: 'Baloo 2', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
 }
 
 *,
@@ -1193,3 +1211,53 @@ table.compare-table th[scope="row"] { text-align: left; }
     box-shadow: none;
   }
 }
+
+/* ===== Kid redesign 2026-12-19: mascot buttons, distance ladder, more-layer ===== */
+.icon { width: 1.05em; height: 1.05em; vertical-align: -0.18em; }
+.nav-toggle .icon { width: 24px; height: 24px; }
+.mascot-btn {
+  font: inherit; color: inherit; background: none; border: none;
+  cursor: pointer; padding: 0; text-align: center;
+  transition: transform 0.18s ease;
+}
+.mascot-btn:hover, .mascot-btn:focus-visible { transform: translateY(-4px) scale(1.03); }
+.mascot-btn:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .mascot-btn { transition: none; }
+  .mascot-btn:hover { transform: none; }
+}
+
+.kid-ladder-box { margin-top: 28px; }
+.kid-ladder {
+  display: flex; align-items: flex-end; gap: 10px;
+  max-width: 820px; margin: 18px auto 0; padding: 0 6px;
+}
+.ladder-step {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-align: center;
+}
+.ladder-step__emoji { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1; }
+.ladder-step__bar {
+  width: 100%; border-radius: 14px 14px 6px 6px;
+  background: var(--ladder-color, var(--c-cyan));
+  box-shadow: var(--shadow-btn);
+}
+.ladder-step__label { font-weight: 800; font-size: 0.95rem; color: var(--ink-dark); }
+.ladder-step__note { font-size: 0.82rem; color: var(--ink-body); margin: 0; }
+.band--space .ladder-step__label { color: #fff; }
+.band--space .ladder-step__note { color: #d7daf5; }
+
+.kid-more { max-width: 820px; margin: 22px auto 0; text-align: left; }
+.kid-more details {
+  background: var(--card-white);
+  border: 3px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-toy);
+}
+.kid-more summary {
+  font-family: var(--font-display); font-weight: 800; font-size: 1.1rem;
+  cursor: pointer; color: var(--ink-dark); min-height: 44px;
+  display: flex; align-items: center;
+}
+.kid-more details p { margin: 10px 0 4px; font-size: 1rem; }

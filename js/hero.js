@@ -101,7 +101,17 @@ function renderHeroSummary() {
     const auEl = card.querySelector('.js-hero-au');
     const sigEl = card.querySelector('.js-hero-signal');
     if (nameEl) nameEl.textContent = heroName(v, lang);
-    if (auEl) auEl.textContent = heroFormatAU(est.au);
+    if (auEl) {
+      // Big number, small grey unit (e.g. "173.5" + "AU").
+      const parts = heroFormatAU(est.au).split(/\s+/);
+      auEl.textContent = parts[0];
+      if (parts[1]) {
+        const unit = document.createElement('span');
+        unit.className = 'hero-unit';
+        unit.textContent = parts.slice(1).join(' ');
+        auEl.appendChild(unit);
+      }
+    }
     if (sigEl) sigEl.textContent = heroFormatHours(est.delayOneWay, lang);
   });
 }

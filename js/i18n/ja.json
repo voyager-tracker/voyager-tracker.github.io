@@ -1,5 +1,5 @@
 {
-  "seo.title": "ボイジャー1号・2号トラッカー｜今どこにいる？",
+  "seo.title": "ボイジャー1号は今どこ？ライブ距離トラッカー｜ボイジャー1号・2号",
   "nav.brand": "VOYAGER",
   "nav.brandSub": "1 + 2",
   "nav.mission": "ミッション",
@@ -38,7 +38,7 @@
   "loading.ready": "追跡システム準備完了",
   "loading.estimated": "推定追跡モード作動中",
   "tracker.heading": "深宇宙ライブトラッカー",
-  "tracker.sub": "位置はNASAの最新公式データから推定計算した値です。詳細は方法論をご覧ください。",
+  "tracker.sub": "ボイジャー1号は今どこ？以下の位置はNASAの最新公式データから推定計算した値です。詳細は方法論をご覧ください。",
   "tracker.distanceEarth": "地球からの距離",
   "tracker.distanceSun": "太陽からの距離",
   "tracker.speed": "速度（太陽中心）",
@@ -274,5 +274,10 @@
   "constellation.Mic": "けんびきょう座",
   "constellation.Sct": "たて座",
   "constellation.Aql": "わし座",
-  "constellation.Lib": "てんびん座"
+  "constellation.Lib": "てんびん座",
+  "chart.heading": "どこまで飛んだ？",
+  "chart.sub": "1980年以降の地球からの推定距離を、各探査機の脱出速度で投影。初期の惑星フライバイは簡略化されています——精密な暦ではなく推定値です。",
+  "chart.axisY": "地球からの距離（天文単位）",
+  "chart.axisX": "年",
+  "chart.aria": "ボイジャー1号・2号の地球からの推定距離（天文単位）の折れ線グラフ、1980年から2035年"
 }

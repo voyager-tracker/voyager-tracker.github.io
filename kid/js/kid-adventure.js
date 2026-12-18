@@ -41,6 +41,19 @@
       quizScore: (n, total) => `Badges Unlocked: ${n} / ${total}`,
       quizAllDone: '🎉 Woohoo! You are an Official Interstellar Captain!',
       curiousSummary: '🔭 Curious Kids & Parents Corner (Extra Charts, Instruments & NASA Sources)',
+      ladderTitle: '🪜 The Distance Ladder',
+      ladderSub: 'Climb from Earth all the way to Voyager 1! Each step is MUCH farther than the one before.',
+      ladderSteps: [
+        ['🌍', 'Earth', 'You are here!', 26, '#3b82f6'],
+        ['🌙', 'The Moon', '384,400 km away', 52, '#8fa3c0'],
+        ['☀️', 'The Sun', '1 AU — 150 million km', 92, '#ffd43b'],
+        ['🪐', 'Neptune', 'About 30 AU', 140, '#7c6ff0'],
+        ['🛰️', 'Voyager 1', 'More than 170 AU!', 196, '#08b2a5']
+      ],
+      moreLabel: '🤔 Want to know more?',
+      moreDistance: 'Grown-up numbers: 1 AU (astronomical unit) is the Earth–Sun distance, about 150 million km. Voyager 1 is more than 170 AU from Earth and flies about 3.6 AU farther every year — that is like crossing the whole Earth–Sun distance more than three times, every single year!',
+      moreSignal: 'Radio waves travel at the speed of light — the fastest thing in the universe — yet a message still needs more than 24 hours to reach Voyager 1. NASA listens with giant Deep Space Network antennas in California, Spain and Australia, so one of them is always facing the spacecraft as Earth turns.',
+      moreGolden: 'The Golden Record is a gold-plated copper disc. It holds 115 pictures, greetings in 55 languages, sounds of Earth (thunder, whales, a baby crying) and 90 minutes of music. The cover has a map made of pulsars so whoever finds it can work out where Earth is.',
       badges: ['🚀 Launch Cadet', '🪐 Planet Hopper', '🎵 Cosmic DJ', '⭐ Star Captain'],
       questions: [
         {
@@ -100,6 +113,19 @@
       quizScore: (n, total) => `已解鎖徽章：${n} / ${total}`,
       quizAllDone: '🎉 太棒了！你已經成為正式的「星際小艦長」囉！',
       curiousSummary: '🔭 給好奇寶寶與家長的進階資料（完整比較表、科學儀器與 NASA 來源）',
+      ladderTitle: '🪜 距離階梯',
+      ladderSub: '從地球一路爬到航海家 1 號！每一階都比前一階遠好多好多。',
+      ladderSteps: [
+        ['🌍', '地球', '你就在這裡！', 26, '#3b82f6'],
+        ['🌙', '月球', '距離 384,400 公里', 52, '#8fa3c0'],
+        ['☀️', '太陽', '1 天文單位，約 1.5 億公里', 92, '#ffd43b'],
+        ['🪐', '海王星', '約 30 天文單位', 140, '#7c6ff0'],
+        ['🛰️', '航海家 1 號', '超過 170 天文單位！', 196, '#08b2a5']
+      ],
+      moreLabel: '🤔 想知道更多嗎？',
+      moreDistance: '大人的數字：1 天文單位（AU）是地球到太陽的距離，約 1.5 億公里。航海家 1 號距離地球超過 170 天文單位，而且每年再飛遠約 3.6 天文單位——等於每年把「地球到太陽」的距離飛三遍多！',
+      moreSignal: '無線電波用宇宙中最快的光速飛行，可是訊息還是要花超過 24 小時才到得了航海家 1 號。NASA 在美國加州、西班牙和澳洲都有巨大的深空網路天線，地球轉動時，總有一支天線正對著太空船。',
+      moreGolden: '金唱片是一張鍍金的銅唱片，裡面有 115 張圖片、55 種語言的問候、地球的聲音（打雷、鯨魚叫聲、嬰兒哭聲），還有 90 分鐘的音樂。封面上有用脈衝星畫的地圖，撿到它的人可以算出地球在哪裡。',
       badges: ['🚀 發射小見習', '🪐 行星跳跳虎', '🎵 宇宙小 DJ', '⭐ 星際小艦長'],
       questions: [
         {
@@ -159,6 +185,19 @@
       quizScore: (n, total) => `Insignias: ${n} / ${total}`,
       quizAllDone: '🎉 ¡Genial! ¡Eres un Capitán Interestelar oficial!',
       curiousSummary: '🔭 Rincón para Niños Curiosos y Padres (Tablas, Instrumentos y Fuentes NASA)',
+      ladderTitle: '🪜 La escalera de distancias',
+      ladderSub: '¡Sube desde la Tierra hasta la Voyager 1! Cada escalón está MUCHO más lejos que el anterior.',
+      ladderSteps: [
+        ['🌍', 'La Tierra', '¡Estás aquí!', 26, '#3b82f6'],
+        ['🌙', 'La Luna', 'A 384.400 km', 52, '#8fa3c0'],
+        ['☀️', 'El Sol', '1 UA: 150 millones de km', 92, '#ffd43b'],
+        ['🪐', 'Neptuno', 'Unas 30 UA', 140, '#7c6ff0'],
+        ['🛰️', 'Voyager 1', '¡Más de 170 UA!', 196, '#08b2a5']
+      ],
+      moreLabel: '🤔 ¿Quieres saber más?',
+      moreDistance: 'Números de mayores: 1 UA (unidad astronómica) es la distancia de la Tierra al Sol, unos 150 millones de km. La Voyager 1 está a más de 170 UA de la Tierra y cada año se aleja unas 3,6 UA más: ¡como cruzar la distancia Tierra–Sol más de tres veces cada año!',
+      moreSignal: 'Las ondas de radio viajan a la velocidad de la luz, lo más rápido del universo, y aun así un mensaje tarda más de 24 horas en llegar a la Voyager 1. La NASA escucha con antenas gigantes de la Red del Espacio Profundo en California, España y Australia, así siempre hay una mirando a la nave mientras la Tierra gira.',
+      moreGolden: 'El Disco de Oro es un disco de cobre bañado en oro. Guarda 115 imágenes, saludos en 55 idiomas, sonidos de la Tierra (truenos, ballenas, un bebé llorando) y 90 minutos de música. La cubierta lleva un mapa de púlsares para que quien lo encuentre pueda descubrir dónde está la Tierra.',
       badges: ['🚀 Cadete', '🪐 Saltaplanetas', '🎵 DJ Cósmico', '⭐ Capitán Estelar'],
       questions: [
         {
@@ -218,6 +257,19 @@
       quizScore: (n, total) => `あつめたバッジ：${n} / ${total}`,
       quizAllDone: '🎉 やったね！きみは今日から「うちゅう船長」だ！',
       curiousSummary: '🔭 もっと知りたいキッズ＆おとなコーナー（くわしい表・観測機器・NASA資料）',
+      ladderTitle: '🪜 きょりの階段',
+      ladderSub: '地球からボイジャー1号まで登ってみよう！一段ごとに、ずっとずっと遠くなるよ。',
+      ladderSteps: [
+        ['🌍', '地球', 'きみはここ！', 26, '#3b82f6'],
+        ['🌙', '月', '384,400 km 先', 52, '#8fa3c0'],
+        ['☀️', '太陽', '1天文単位、約1億5千万km', 92, '#ffd43b'],
+        ['🪐', '海王星', '約30天文単位', 140, '#7c6ff0'],
+        ['🛰️', 'ボイジャー1号', '170天文単位以上！', 196, '#08b2a5']
+      ],
+      moreLabel: '🤔 もっと知りたい？',
+      moreDistance: 'おとなの数字：1天文単位（AU）は地球から太陽までの距離で、約1億5千万km。ボイジャー1号は地球から170天文単位以上離れていて、毎年約3.6天文単位ずつ遠ざかっているよ。地球〜太陽の距離を、毎年3回以上も飛んでいるんだ！',
+      moreSignal: '電波は宇宙でいちばん速い光の速さで飛ぶのに、ボイジャー1号までメッセージが届くのに24時間以上かかるよ。NASAはカリフォルニア、スペイン、オーストラリアに大きな深宇宙ネットワークのアンテナを持っていて、地球が回っても、どれかがいつも探査機を向いているんだ。',
+      moreGolden: 'ゴールデンレコードは金メッキの銅のレコード。115枚の画像、55の言語のあいさつ、地球の音（雷、クジラの声、赤ちゃんの泣き声）、90分の音楽が入っているよ。カバーにはパルサーで描いた地図があって、見つけた人が地球の場所を割り出せるようになっているんだ。',
       badges: ['🚀 ロケット見習い', '🪐 わくせい博士', '🎵 うちゅうDJ', '⭐ うちゅう船長'],
       questions: [
         {
@@ -512,11 +564,86 @@
     root.replaceChildren(badgeBar, scoreLine, list, resetBtn);
   }
 
+  // ============ 4. Distance ladder + "want to know more" layer ============
+  function renderKidLadder() {
+    const root = document.getElementById('kid-distance-ladder');
+    if (!root) return;
+    const c = getCopy();
+    const h3 = document.createElement('h3');
+    h3.className = 'section-heading';
+    h3.textContent = c.ladderTitle;
+    const sub = document.createElement('p');
+    sub.className = 'section-sub';
+    sub.textContent = c.ladderSub;
+    const ladder = document.createElement('div');
+    ladder.className = 'kid-ladder';
+    c.ladderSteps.forEach(([emoji, label, note, height, color]) => {
+      const step = document.createElement('div');
+      step.className = 'ladder-step';
+      const em = document.createElement('span');
+      em.className = 'ladder-step__emoji';
+      em.setAttribute('aria-hidden', 'true');
+      em.textContent = emoji;
+      const bar = document.createElement('div');
+      bar.className = 'ladder-step__bar';
+      bar.style.height = height + 'px';
+      bar.style.setProperty('--ladder-color', color);
+      const lbl = document.createElement('span');
+      lbl.className = 'ladder-step__label';
+      lbl.textContent = label;
+      const nt = document.createElement('p');
+      nt.className = 'ladder-step__note';
+      nt.textContent = note;
+      step.append(em, bar, lbl, nt);
+      ladder.appendChild(step);
+    });
+    root.replaceChildren(h3, sub, ladder);
+  }
+
+  function renderKidMore() {
+    const c = getCopy();
+    const texts = { distance: c.moreDistance, signal: c.moreSignal, golden: c.moreGolden };
+    document.querySelectorAll('.kid-more[data-more]').forEach((box) => {
+      const text = texts[box.dataset.more];
+      if (!text) return;
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = c.moreLabel;
+      const p = document.createElement('p');
+      p.textContent = text;
+      details.append(summary, p);
+      box.replaceChildren(details);
+    });
+  }
+
+  // Clicking a mascot picks that spacecraft and flies a signal to it.
+  function initMascotButtons() {
+    document.querySelectorAll('.mascot-btn[data-craft]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        signalTarget = btn.dataset.craft;
+        renderSignalGame();
+        const section = document.getElementById('kid-signal');
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const wave = document.getElementById('kid-signal-wave');
+        if (wave) {
+          wave.classList.remove('is-flying');
+          void wave.offsetWidth;
+          wave.classList.add('is-flying');
+        }
+      });
+    });
+  }
+
   function renderAllKidAdventure() {
     renderKidChrome();
     renderKidDistanceFun();
+    renderKidLadder();
+    renderKidMore();
     renderSignalGame();
     renderQuiz();
+    initMascotButtons();
   }
 
   document.addEventListener('langchange', renderAllKidAdventure);
