@@ -32,10 +32,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/voyager1.json data/voyager2.json; then
+          if git diff --quiet -- data/voyager1.json data/voyager2.json data/escaping.json; then
             echo "Baseline unchanged (already up to date) — nothing to commit."
             exit 0
           fi
-          git add data/voyager1.json data/voyager2.json
+          git add data/voyager1.json data/voyager2.json data/escaping.json
           git commit -m "Update Voyager baseline from JPL Horizons ($(date -u +%Y-%m-%d))"
           git push
