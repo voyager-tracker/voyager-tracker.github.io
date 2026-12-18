@@ -49,6 +49,23 @@ function estimateCurrentDistance(baseline, escapeRateAUyr, now) {
   return { km, au: km / AU_KM, elapsedDays };
 }
 
+/**
+ * Project a spacecraft's heliocentric (Sun) distance forward from its NASA
+ * baseline. The escape rate is the heliocentric radial rate, so this is the
+ * quantity it directly advances — unlike the Earth distance, which also
+ * varies as Earth orbits. Returns null if the baseline has no Sun distance.
+ * @param {object} baseline - { date, distanceFromSunAU }
+ * @param {number} escapeRateAUyr
+ * @param {Date} now
+ * @returns {number|null} estimated distance from the Sun, in AU
+ */
+function currentSunDistanceAU(baseline, escapeRateAUyr, now) {
+  if (!baseline || typeof baseline.distanceFromSunAU !== 'number') return null;
+  const baseDate = new Date(baseline.date + 'T00:00:00Z');
+  const elapsedYears = Math.max(0, daysBetween(baseDate, now)) / DAYS_PER_YEAR;
+  return baseline.distanceFromSunAU + escapeRateAUyr * elapsedYears;
+}
+
 function kmToAU(km) {
   return km / AU_KM;
 }
@@ -119,7 +136,7 @@ function formatHours(hours, locale) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     AU_KM, C_KM_S, MS_PER_DAY, DAYS_PER_YEAR, DATA_CLASSIFICATION,
-    daysBetween, estimateCurrentDistance, kmToAU, auToKm,
+    daysBetween, estimateCurrentDistance, currentSunDistanceAU, kmToAU, auToKm,
     signalDelayHours, heliocentricPosition, distanceBetweenPoints,
     localeCode, formatKm, formatAU, formatBillionKm, formatHours
   };

@@ -63,6 +63,46 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How far is Voyager 1 now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Voyager 1 is the farthest human-made object from Earth — more than 170 AU away (1 AU is the Earth–Sun distance), and it moves about 3.6 AU farther every year. See the live tracker at the top of this page for today's estimated distance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a signal take to reach the Voyagers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Radio signals travel at the speed of light, yet a one-way message now takes more than 24 hours to reach Voyager 1 and over 20 hours to reach Voyager 2 — so a question and its answer take about two days. The delay grows as the spacecraft fly farther away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Voyager 1 and Voyager 2 still working?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — both spacecraft are still in contact with Earth through NASA's Deep Space Network. Voyager 1 resumed sending engineering and health data on December 8, 2026, after an interruption that began on November 14; its science data is paused while the team checks the spacecraft's health. Voyager 2 continues its science mission with three active instruments. Both spacecraft's radioisotope power supplies slowly weaken, so NASA gradually switches off instruments to keep the mission going as long as possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the Voyagers ever reach another star?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for a very long time. In about 40,000 years Voyager 1 will pass within roughly 1.6 light-years of the star Gliese 445, and in about 296,000 years Voyager 2 will pass about 4.3 light-years from Sirius. They will drift through the Milky Way for billions of years, carrying the Golden Record."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body data-i18n-title="seo.title">
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -122,6 +162,41 @@
       <span data-i18n="hero.tagline1">TWO SPACECRAFT</span>
       <span data-i18n="hero.tagline2">ONE MISSION</span>
       <span data-i18n="hero.tagline3">BEYOND THE HELIOSPHERE</span>
+    </div>
+    <div class="hero-live" id="hero-live">
+      <article class="hero-live-card" style="--accent:#4fd1ff" data-voyager="voyager1">
+        <h2 class="hero-live-card__name js-hero-name">VOYAGER 1</h2>
+        <p class="hero-live-card__distance js-hero-au">—</p>
+        <p class="hero-live-card__label" data-i18n="hero.distanceFromEarth">from Earth now (estimated)</p>
+        <p class="hero-live-card__signal"><span data-i18n="hero.signalOneWay">One-way signal</span>: <strong class="js-hero-signal">—</strong></p>
+      </article>
+      <article class="hero-live-card" style="--accent:#ffb84f" data-voyager="voyager2">
+        <h2 class="hero-live-card__name js-hero-name">VOYAGER 2</h2>
+        <p class="hero-live-card__distance js-hero-au">—</p>
+        <p class="hero-live-card__label" data-i18n="hero.distanceFromEarth">from Earth now (estimated)</p>
+        <p class="hero-live-card__signal"><span data-i18n="hero.signalOneWay">One-way signal</span>: <strong class="js-hero-signal">—</strong></p>
+      </article>
+    </div>
+    <div class="hero-actions">
+      <a class="hero-cta" href="#tracker" data-i18n="hero.cta">See live distances ↓</a>
+      <div class="share-row" role="group" data-i18n-attr="aria-label:share.label" aria-label="Share">
+        <span class="share-row__label" data-i18n="share.label">Share</span>
+        <a class="share-btn" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="share-btn" id="share-facebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="share-btn" id="share-line" href="https://social-plugins.line.me/lineit/share" target="_blank" rel="noopener noreferrer">LINE</a>
+        <button class="share-btn" id="share-copy" type="button" data-i18n="share.copy">Copy link</button>
+        <span class="share-feedback" id="share-feedback" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="milestones" id="milestones" hidden>
+      <h2 class="milestones__heading" data-i18n="milestones.heading">UPCOMING MILESTONES</h2>
+      <ul class="milestones__list">
+        <li id="milestone-lightday"></li>
+        <li id="milestone-v2-50"></li>
+        <li id="milestone-v1-50"></li>
+        <li id="milestone-v1-175"></li>
+      </ul>
+      <p class="milestones__return" id="return-visit" hidden></p>
     </div>
     <p class="hero__scroll" data-i18n="hero.scroll">Scroll to explore the live tracker</p>
   </section>
@@ -311,6 +386,29 @@
     <div class="gallery-grid" id="gallery-grid"></div>
   </section>
 
+  <!-- FAQ -->
+  <section class="section reveal" id="faq">
+    <h2 class="section-heading" data-i18n="faq.heading">FREQUENTLY ASKED QUESTIONS</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3 data-i18n="faq.q1">How far is Voyager 1 now?</h3>
+        <p data-i18n="faq.a1">Voyager 1 is the farthest human-made object from Earth.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="faq.q2">How long does a signal take to reach the Voyagers?</h3>
+        <p data-i18n="faq.a2">A one-way message takes more than a day to reach Voyager 1.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="faq.q3">Are Voyager 1 and Voyager 2 still working?</h3>
+        <p data-i18n="faq.a3">Yes, both spacecraft are still in contact with Earth.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="faq.q4">Will the Voyagers ever reach another star?</h3>
+        <p data-i18n="faq.a4">Not for a very long time.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- METHODOLOGY -->
   <section class="section section--alt reveal">
     <h2 class="section-heading" data-i18n="methodology.heading">DATA & METHODOLOGY</h2>
@@ -320,6 +418,7 @@
       <div class="methodology-card"><h3 data-i18n="methodology.estimated.title">Estimated</h3><p data-i18n="methodology.estimated.body">—</p></div>
       <div class="methodology-card"><h3 data-i18n="methodology.historical.title">Historical</h3><p data-i18n="methodology.historical.body">—</p></div>
     </div>
+    <p class="methodology-plain" data-i18n="methodology.plain">In plain terms: we take NASA's latest official distance and add the spacecraft's outward speed multiplied by the time since that measurement.</p>
     <p class="methodology-formula">estimatedDistance = baseDistance + (escapeRateAUyr × AU_KM) × elapsedYears</p>
     <div class="methodology-grid">
       <div class="methodology-card"><h3 data-i18n="methodology.unavailable.title">When official data is unavailable</h3><p data-i18n="methodology.unavailable.body">—</p></div>
@@ -362,6 +461,7 @@
 <script src="js/solarsystem.js" defer></script>
 <script src="js/gallery.js" defer></script>
 <script src="js/content.js" defer></script>
+<script src="js/hero.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

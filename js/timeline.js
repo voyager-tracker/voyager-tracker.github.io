@@ -28,7 +28,7 @@ function renderTimelineTrack(containerId, v) {
   line.setAttribute('aria-hidden', 'true');
   track.appendChild(line);
 
-  events.forEach((e) => {
+  events.forEach((e, idx) => {
     const label = e['label_' + lang] || e.label_en || '';
     const item = document.createElement('div');
     item.className = 'timeline-event';
@@ -38,6 +38,20 @@ function renderTimelineTrack(containerId, v) {
     dotBtn.type = 'button';
     dotBtn.className = 'timeline-dot';
     dotBtn.setAttribute('aria-label', `${e.year}: ${label}`);
+    dotBtn.setAttribute('aria-expanded', 'false');
+    dotBtn.addEventListener('click', () => {
+      const open = item.classList.toggle('open');
+      dotBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Year label is always visible (alternating above/below the line so
+    // the clustered early flybys stay readable); the full event label
+    // remains in the tooltip on hover/focus/click.
+    const year = document.createElement('span');
+    year.className = 'timeline-year ' +
+      (idx % 2 === 0 ? 'timeline-year--above' : 'timeline-year--below');
+    year.textContent = e.year;
+    year.setAttribute('aria-hidden', 'true');
 
     const tip = document.createElement('div');
     tip.className = 'timeline-tooltip';
@@ -47,9 +61,26 @@ function renderTimelineTrack(containerId, v) {
     span.textContent = label;
     tip.append(strong, span);
 
-    item.append(dotBtn, tip);
+    item.append(dotBtn, year, tip);
     track.appendChild(item);
   });
+
+  // "Today" marker at the current end of the track.
+  const now = new Date();
+  const yearStart = Date.UTC(now.getUTCFullYear(), 0, 1);
+  const yearFrac = now.getUTCFullYear() +
+    (now.getTime() - yearStart) / (DAYS_PER_YEAR * MS_PER_DAY);
+  const todayItem = document.createElement('div');
+  todayItem.className = 'timeline-event timeline-event--today';
+  todayItem.style.left = `${Math.min(100, timelinePercent(yearFrac))}%`;
+  const todayDot = document.createElement('span');
+  todayDot.className = 'timeline-dot';
+  todayDot.setAttribute('aria-hidden', 'true');
+  const todayYear = document.createElement('span');
+  todayYear.className = 'timeline-year timeline-year--below';
+  todayYear.textContent = t('timeline.today');
+  todayItem.append(todayDot, todayYear);
+  track.appendChild(todayItem);
 
   container.replaceChildren(heading, track);
 }

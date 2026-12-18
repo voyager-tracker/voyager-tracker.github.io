@@ -60,14 +60,14 @@
     "note_ja": "JPL Horizonsによる幾何学的状態ベクトル（光行時間補正なし）、ターゲット -31、時刻 2026-12-18 00:00 TDB。"
   },
   "status": {
-    "en": "Extended Mission — Interstellar Space",
-    "zh": "延伸任務中 — 位於星際空間",
-    "es": "Misión extendida — Espacio interestelar",
-    "ja": "延長ミッション中 — 星間空間",
-    "en_kid": "On a Bonus Adventure — Way Out in Interstellar Space!",
-    "zh_kid": "正在執行獎勵任務——已經飛到星際空間裡了！",
-    "es_kid": "¡En una misión de bono — muy lejos, en el espacio interestelar!",
-    "ja_kid": "おまけの大ぼうけん中——もう星間空間まで来ているよ！"
+    "en": "Extended Mission — Engineering data resumed Dec 8, 2026; science data paused",
+    "zh": "延伸任務中 — 2026年12月8日恢復工程資料，科學資料暫停",
+    "es": "Misión extendida — Datos de ingeniería reanudados el 8 de dic. de 2026; datos científicos en pausa",
+    "ja": "延長ミッション中 — 2026年12月8日に工学データを再開、科学データは一時停止中",
+    "en_kid": "Sending health updates again — science paused while NASA checks on it!",
+    "zh_kid": "又開始傳送健康報告了——科學資料先暫停，讓 NASA 幫它檢查！",
+    "es_kid": "¡Volvió a enviar informes de salud — la ciencia está en pausa mientras la NASA lo revisa!",
+    "ja_kid": "また健康レポートを送り始めたよ——科学データはNASAの点検中につき一時停止中！"
   },
   "instruments": {
     "totalExperiments": 11,
@@ -76,14 +76,15 @@
       { "code": "PWS", "name_en": "Plasma Wave Subsystem", "name_zh": "電漿波譜儀", "name_es": "Subsistema de Ondas de Plasma", "name_ja": "プラズマ波動観測装置" }
     ],
     "inactive": [
-      { "code": "CRS", "name_en": "Cosmic Ray Subsystem", "name_zh": "宇宙射線子系統", "name_es": "Subsistema de Rayos Cósmicos", "name_ja": "宇宙線検出装置", "note_en": "Deactivated February 2025", "note_zh": "已於 2025 年 2 月關閉", "note_es": "Desactivado en febrero de 2025", "note_ja": "2025年2月に停止" },
-      { "code": "LECP", "name_en": "Low-Energy Charged Particle Instrument", "name_zh": "低能帶電粒子儀", "name_es": "Instrumento de Partículas Cargadas de Baja Energía", "name_ja": "低エネルギー荷電粒子検出装置" },
+      { "code": "CRS", "name_en": "Cosmic Ray Subsystem", "name_zh": "宇宙射線子系統", "name_es": "Subsistema de Rayos Cósmicos", "name_ja": "宇宙線検出装置", "note_en": "Deactivated February 25, 2025", "note_zh": "已於 2025 年 2 月 25 日關閉", "note_es": "Desactivado el 25 de febrero de 2025", "note_ja": "2025年2月25日に停止" },
+      { "code": "LECP", "name_en": "Low-Energy Charged Particle Instrument", "name_zh": "低能帶電粒子儀", "name_es": "Instrumento de Partículas Cargadas de Baja Energía", "name_ja": "低エネルギー荷電粒子検出装置", "note_en": "Deactivated April 17, 2026", "note_zh": "已於 2026 年 4 月 17 日關閉", "note_es": "Desactivado el 17 de abril de 2026", "note_ja": "2026年4月17日に停止" },
       { "code": "PLS", "name_en": "Plasma Science", "name_zh": "電漿科學儀", "name_es": "Ciencia del Plasma", "name_ja": "プラズマ観測装置" },
       { "code": "ISS", "name_en": "Imaging Science Subsystem", "name_zh": "成像科學子系統", "name_es": "Subsistema de Imágenes Científicas", "name_ja": "撮像科学観測装置" },
       { "code": "IRIS", "name_en": "Infrared Interferometer Spectrometer", "name_zh": "紅外線干涉光譜儀", "name_es": "Espectrómetro Interferómetro Infrarrojo", "name_ja": "赤外干渉分光計" },
       { "code": "PPS", "name_en": "Photopolarimeter", "name_zh": "光偏振計", "name_es": "Fotopolarímetro", "name_ja": "光偏光計" },
       { "code": "PRA", "name_en": "Planetary Radio Astronomy", "name_zh": "行星無線電天文儀", "name_es": "Radioastronomía Planetaria", "name_ja": "惑星電波天文観測装置" },
-      { "code": "UVS", "name_en": "Ultraviolet Spectrometer", "name_zh": "紫外線分光計", "name_es": "Espectrómetro Ultravioleta", "name_ja": "紫外分光計" }
+      { "code": "UVS", "name_en": "Ultraviolet Spectrometer", "name_zh": "紫外線分光計", "name_es": "Espectrómetro Ultravioleta", "name_ja": "紫外分光計" },
+      { "code": "RSS", "name_en": "Radio Science System", "name_zh": "無線電科學系統", "name_es": "Sistema de Radio Ciencia", "name_ja": "電波科学システム" }
     ],
     "source": "NASA Science — Voyager Instruments",
     "sourceUrl": "https://science.nasa.gov/mission/voyager/instruments/"

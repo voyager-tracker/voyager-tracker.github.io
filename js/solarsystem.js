@@ -84,7 +84,7 @@ function drawSolarSystem() {
   });
 
   function drawVoyager(v, est, angle) {
-    const r = ssRadius(est.au, maxR, solarState.scaleMode);
+    const r = ssRadius(est.sunAU ?? est.au, maxR, solarState.scaleMode);
     const pos = polar(cx, cy, r, angle);
     ctx.strokeStyle = v.color;
     ctx.globalAlpha = 0.65;

@@ -42,6 +42,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+section[id], h2[id] {
+  scroll-margin-top: 96px;
 }
 
 body {
@@ -121,12 +126,19 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  /* Failsafe: hide even if JS never runs or bootstrap hangs. */
+  animation: loadingFailsafe 0.35s ease 10s forwards;
 }
 
 #loading-screen.hidden {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+}
+
+@keyframes loadingFailsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 .loading-mark {

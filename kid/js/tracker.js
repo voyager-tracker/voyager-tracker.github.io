@@ -45,7 +45,8 @@ function currentEstimate(v) {
   const dist = estimateCurrentDistance(v.baseline, v.escapeRateAUyr, now);
   const delayOneWay = signalDelayHours(dist.km, false);
   const delayRoundTrip = signalDelayHours(dist.km, true);
-  return { ...dist, delayOneWay, delayRoundTrip, now };
+  const sunAU = currentSunDistanceAU(v.baseline, v.escapeRateAUyr, now);
+  return { ...dist, sunAU, delayOneWay, delayRoundTrip, now };
 }
 
 function sourceBadge(typeKey, source, sourceUrl, date) {

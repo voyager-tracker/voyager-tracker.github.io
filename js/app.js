@@ -135,25 +135,40 @@ function initScrollReveal() {
 
 function dismissLoadingScreen() {
   const screen = document.getElementById('loading-screen');
-  if (!screen) return;
+  if (!screen || screen.dataset.dismissed) return;
+  screen.dataset.dismissed = '1';
   screen.classList.add('hidden');
-  setTimeout(() => screen.remove(), 350);
+  // Remove from the DOM once the fade finishes so it can never linger
+  // as a ghost overlay (CSS also has a failsafe hide, see style.css).
+  setTimeout(() => screen.remove(), 700);
 }
 
 async function bootstrap() {
   initNav();
   initStaticImageFallbacks();
   initSolarSystemControls();
-  await initI18n();
-  applyTranslations(getLang());
-  await loadVoyagerData();
-  renderAll();
-  applySolarViewTransform();
-  initScrollReveal();
-  dismissLoadingScreen();
+  // Safety net: the loading screen must disappear even if i18n or data
+  // loading hangs or throws.
+  const loadingSafety = setTimeout(dismissLoadingScreen, 8000);
+  try {
+    await initI18n();
+    applyTranslations(getLang());
+    await loadVoyagerData();
+    renderAll();
+    if (typeof renderHeroAll === 'function') renderHeroAll();
+    applySolarViewTransform();
+    initScrollReveal();
+  } catch (err) {
+    console.error('Bootstrap failed:', err);
+  } finally {
+    clearTimeout(loadingSafety);
+    dismissLoadingScreen();
+  }
 
   setInterval(() => {
-    if (!document.hidden) tickOdometers();
+    if (document.hidden) return;
+    tickOdometers();
+    if (typeof tickHeroSummary === 'function') tickHeroSummary();
   }, 1000);
   setInterval(() => {
     if (document.hidden) return;

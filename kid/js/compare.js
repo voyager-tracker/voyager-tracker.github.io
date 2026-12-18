@@ -22,11 +22,13 @@ function renderCompare() {
   const lang = getLang();
   const v1 = VOYAGER_DATA.voyager1, v2 = VOYAGER_DATA.voyager2;
   const e1 = currentEstimate(v1), e2 = currentEstimate(v2);
+  const sun1 = currentSunDistanceAU(v1.baseline, v1.escapeRateAUyr, e1.now);
+  const sun2 = currentSunDistanceAU(v2.baseline, v2.escapeRateAUyr, e2.now);
   const activeCount = (v) => v.instruments.active.length + ' / ' + v.instruments.totalExperiments;
   const rows = [
     [t('compare.row.launch'), v1.launch.date, v2.launch.date],
     [t('compare.row.distanceEarth'), formatAU(e1.au), formatAU(e2.au)],
-    [t('compare.row.distanceSun'), formatAU(e1.au), formatAU(e2.au)],
+    [t('compare.row.distanceSun'), formatAU(sun1 ?? e1.au), formatAU(sun2 ?? e2.au)],
     [t('compare.row.speed'), `${v1.speedKmS} ${t('unit.kmS')}`, `${v2.speedKmS} ${t('unit.kmS')}`],
     [t('compare.row.signalDelay'), formatHours(e1.delayOneWay, lang), formatHours(e2.delayOneWay, lang)],
     [t('compare.row.interstellar'), v1.interstellar.date, v2.interstellar.date],
@@ -82,8 +84,9 @@ function renderDistanceBetween() {
   const lang = getLang();
   const v1 = VOYAGER_DATA.voyager1, v2 = VOYAGER_DATA.voyager2;
   const e1 = currentEstimate(v1), e2 = currentEstimate(v2);
-  const p1 = heliocentricPosition(e1.au, v1.direction.eclipticAngleDeg, v1.direction.hemisphere, V1_LONGITUDE_DEG);
-  const p2 = heliocentricPosition(e2.au, v2.direction.eclipticAngleDeg, v2.direction.hemisphere, V2_LONGITUDE_DEG);
+  // Heliocentric positions use Sun distance, not Earth distance.
+  const p1 = heliocentricPosition(e1.sunAU ?? e1.au, v1.direction.eclipticAngleDeg, v1.direction.hemisphere, V1_LONGITUDE_DEG);
+  const p2 = heliocentricPosition(e2.sunAU ?? e2.au, v2.direction.eclipticAngleDeg, v2.direction.hemisphere, V2_LONGITUDE_DEG);
   const distAU = distanceBetweenPoints(p1, p2);
   const distKm = auToKm(distAU);
   const distLightHours = (distKm / C_KM_S) / 3600;

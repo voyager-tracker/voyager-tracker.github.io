@@ -45,7 +45,8 @@ function currentEstimate(v) {
   const dist = estimateCurrentDistance(v.baseline, v.escapeRateAUyr, now);
   const delayOneWay = signalDelayHours(dist.km, false);
   const delayRoundTrip = signalDelayHours(dist.km, true);
-  return { ...dist, delayOneWay, delayRoundTrip, now };
+  const sunAU = currentSunDistanceAU(v.baseline, v.escapeRateAUyr, now);
+  return { ...dist, sunAU, delayOneWay, delayRoundTrip, now };
 }
 
 function sourceBadge(typeKey, source, sourceUrl, date) {
@@ -297,7 +298,7 @@ function renderDetailBlocks() {
         <div><dt>${t('detail.launchDate')}</dt><dd>${v.launch.date}</dd></div>
         <div><dt>${t('detail.launchVehicle')}</dt><dd>${v.launch.vehicle}</dd></div>
         <div><dt>${t('detail.mass')}</dt><dd>${v.massKg} kg</dd></div>
-        <div><dt>${t('detail.speed')}</dt><dd>${v.speedKmS} ${t('unit.kmS')} (${v.escapeRateAUyr} ${t('unit.auYear')})</dd></div>
+        <div><dt>${t('detail.speed')}</dt><dd>${v.speedKmS} ${t('unit.kmS')} · ${t('detail.radialEscape')} ${v.escapeRateAUyr} ${t('unit.auYear')}</dd></div>
         <div><dt>${t('detail.distance')}</dt><dd>${formatAU(est.au)}</dd></div>
         <div><dt>${t('detail.power')}</dt><dd>${pickLang(v.power, lang, 'source')}</dd></div>
         <div><dt>${t('detail.communication')}</dt><dd>${communicationText(lang)}</dd></div>

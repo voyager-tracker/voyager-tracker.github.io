@@ -73,18 +73,19 @@
   "instruments": {
     "totalExperiments": 11,
     "active": [
+      { "code": "CRS", "name_en": "Cosmic Ray Subsystem", "name_zh": "宇宙射線子系統", "name_es": "Subsistema de Rayos Cósmicos", "name_ja": "宇宙線検出装置" },
       { "code": "MAG", "name_en": "Magnetometer", "name_zh": "磁強計", "name_es": "Magnetómetro", "name_ja": "磁力計" },
       { "code": "PWS", "name_en": "Plasma Wave Subsystem", "name_zh": "電漿波譜儀", "name_es": "Subsistema de Ondas de Plasma", "name_ja": "プラズマ波動観測装置" }
     ],
     "inactive": [
-      { "code": "CRS", "name_en": "Cosmic Ray Subsystem", "name_zh": "宇宙射線子系統", "name_es": "Subsistema de Rayos Cósmicos", "name_ja": "宇宙線検出装置", "note_en": "Deactivated February 2026", "note_zh": "已於 2026 年 2 月關閉", "note_es": "Desactivado en febrero de 2026", "note_ja": "2026年2月に停止" },
-      { "code": "LECP", "name_en": "Low-Energy Charged Particle Instrument", "name_zh": "低能帶電粒子儀", "name_es": "Instrumento de Partículas Cargadas de Baja Energía", "name_ja": "低エネルギー荷電粒子検出装置" },
-      { "code": "PLS", "name_en": "Plasma Science", "name_zh": "電漿科學儀", "name_es": "Ciencia del Plasma", "name_ja": "プラズマ観測装置" },
+      { "code": "LECP", "name_en": "Low-Energy Charged Particle Instrument", "name_zh": "低能帶電粒子儀", "name_es": "Instrumento de Partículas Cargadas de Baja Energía", "name_ja": "低エネルギー荷電粒子検出装置", "note_en": "Deactivated March 24, 2025", "note_zh": "已於 2025 年 3 月 24 日關閉", "note_es": "Desactivado el 24 de marzo de 2025", "note_ja": "2025年3月24日に停止" },
+      { "code": "PLS", "name_en": "Plasma Science", "name_zh": "電漿科學儀", "name_es": "Ciencia del Plasma", "name_ja": "プラズマ観測装置", "note_en": "Deactivated September 26, 2024", "note_zh": "已於 2024 年 9 月 26 日關閉", "note_es": "Desactivado el 26 de septiembre de 2024", "note_ja": "2024年9月26日に停止" },
       { "code": "ISS", "name_en": "Imaging Science Subsystem", "name_zh": "成像科學子系統", "name_es": "Subsistema de Imágenes Científicas", "name_ja": "撮像科学観測装置" },
       { "code": "IRIS", "name_en": "Infrared Interferometer Spectrometer", "name_zh": "紅外線干涉光譜儀", "name_es": "Espectrómetro Interferómetro Infrarrojo", "name_ja": "赤外干渉分光計" },
       { "code": "PPS", "name_en": "Photopolarimeter", "name_zh": "光偏振計", "name_es": "Fotopolarímetro", "name_ja": "光偏光計" },
       { "code": "PRA", "name_en": "Planetary Radio Astronomy", "name_zh": "行星無線電天文儀", "name_es": "Radioastronomía Planetaria", "name_ja": "惑星電波天文観測装置" },
-      { "code": "UVS", "name_en": "Ultraviolet Spectrometer", "name_zh": "紫外線分光計", "name_es": "Espectrómetro Ultravioleta", "name_ja": "紫外分光計" }
+      { "code": "UVS", "name_en": "Ultraviolet Spectrometer", "name_zh": "紫外線分光計", "name_es": "Espectrómetro Ultravioleta", "name_ja": "紫外分光計" },
+      { "code": "RSS", "name_en": "Radio Science System", "name_zh": "無線電科學系統", "name_es": "Sistema de Radio Ciencia", "name_ja": "電波科学システム" }
     ],
     "source": "NASA Science — Voyager Instruments",
     "sourceUrl": "https://science.nasa.gov/mission/voyager/instruments/"

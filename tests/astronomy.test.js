@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   AU_KM, C_KM_S, DATA_CLASSIFICATION,
-  daysBetween, estimateCurrentDistance, kmToAU, auToKm,
+  daysBetween, estimateCurrentDistance, currentSunDistanceAU, kmToAU, auToKm,
   signalDelayHours, heliocentricPosition, distanceBetweenPoints,
   formatAU, formatBillionKm, formatHours
 } = require('../js/astronomy.js');
@@ -47,6 +47,31 @@ test('estimateCurrentDistance projects forward using escape rate, never backward
   const beforeBaseline = estimateCurrentDistance(baseline, 3.561, new Date('2020-01-01T00:00:00Z'));
   assert.equal(beforeBaseline.elapsedDays, 0);
   assert.equal(beforeBaseline.km, baseline.distanceFromEarthKm);
+});
+
+test('currentSunDistanceAU projects heliocentric distance, distinct from Earth distance', () => {
+  // Voyager 1 baseline shape: Earth and Sun distances differ by ~0.8 AU.
+  const baseline = {
+    date: '2026-12-18',
+    distanceFromEarthKm: 25_951_254_540,
+    distanceFromEarthAU: 173.473,
+    distanceFromSunAU: 172.678
+  };
+  const sameDay = currentSunDistanceAU(baseline, 3.561, new Date('2026-12-18T00:00:00Z'));
+  assert.equal(sameDay, 172.678);
+
+  const oneYearLater = currentSunDistanceAU(baseline, 3.561, new Date('2027-12-18T00:00:00Z'));
+  assert.ok(Math.abs(oneYearLater - (172.678 + 3.561)) < 0.01);
+
+  // Sun distance must not collapse onto the Earth-distance estimate.
+  const earthAU = estimateCurrentDistance(baseline, 3.561, new Date('2027-12-18T00:00:00Z')).au;
+  assert.ok(Math.abs(earthAU - oneYearLater) > 0.5);
+
+  // Before the baseline date: clamp, never project backward.
+  assert.equal(currentSunDistanceAU(baseline, 3.561, new Date('2020-01-01T00:00:00Z')), 172.678);
+
+  // Missing Sun baseline: null, so callers can fall back explicitly.
+  assert.equal(currentSunDistanceAU({ date: '2026-12-18' }, 3.561, new Date()), null);
 });
 
 test('heliocentricPosition + distanceBetweenPoints: same point is zero distance', () => {

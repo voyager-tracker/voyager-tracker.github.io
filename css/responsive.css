@@ -45,3 +45,10 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+@media (max-width: 768px) {
+  .hero { padding: 40px 16px; }
+  .hero-live { grid-template-columns: 1fr; }
+  .milestones__list, .milestones__return { font-size: 0.85rem; }
+  .share-row { gap: 6px; }
+}
