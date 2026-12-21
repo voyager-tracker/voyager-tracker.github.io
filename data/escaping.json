@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "source": "NASA JPL Horizons API",
   "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/",
   "note_en": "Geometric state vectors from JPL Horizons. Pioneer 10/11 positions are projections along their escape trajectories; no signal has been received from them since the last-contact year shown.",
@@ -16,8 +16,8 @@
         "ja": "ボイジャー1号"
       },
       "horizonsCommand": "-31",
-      "distanceFromSunAU": 172.697,
-      "distanceFromEarthAU": 173.488,
+      "distanceFromSunAU": 172.707,
+      "distanceFromEarthAU": 173.495,
       "oneWaySignalHours": 24.05,
       "escapeRateAUyr": 3.561,
       "status": "active",
@@ -32,8 +32,8 @@
         "ja": "ボイジャー2号"
       },
       "horizonsCommand": "-32",
-      "distanceFromSunAU": 144.781,
-      "distanceFromEarthAU": 145.491,
+      "distanceFromSunAU": 144.789,
+      "distanceFromEarthAU": 145.504,
       "oneWaySignalHours": 20.17,
       "escapeRateAUyr": 3.174,
       "status": "active",
@@ -48,9 +48,9 @@
         "ja": "パイオニア10号"
       },
       "horizonsCommand": "-23",
-      "distanceFromSunAU": 142.475,
-      "distanceFromEarthAU": 141.501,
-      "oneWaySignalHours": 19.61,
+      "distanceFromSunAU": 142.482,
+      "distanceFromEarthAU": 141.51,
+      "oneWaySignalHours": 19.62,
       "escapeRateAUyr": 2.494,
       "status": "lost",
       "lastContactYear": 2003
@@ -64,8 +64,8 @@
         "ja": "パイオニア11号"
       },
       "horizonsCommand": "-24",
-      "distanceFromSunAU": 118.463,
-      "distanceFromEarthAU": 119.377,
+      "distanceFromSunAU": 118.469,
+      "distanceFromEarthAU": 119.388,
       "oneWaySignalHours": 16.55,
       "escapeRateAUyr": 2.333,
       "status": "lost",
@@ -80,8 +80,8 @@
         "ja": "ニューホライズンズ"
       },
       "horizonsCommand": "-98",
-      "distanceFromSunAU": 66.338,
-      "distanceFromEarthAU": 67.258,
+      "distanceFromSunAU": 66.346,
+      "distanceFromEarthAU": 67.271,
       "oneWaySignalHours": 9.32,
       "escapeRateAUyr": 2.854,
       "status": "active",
