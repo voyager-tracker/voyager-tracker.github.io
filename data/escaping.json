@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "source": "NASA JPL Horizons API",
   "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/",
   "note_en": "Geometric state vectors from JPL Horizons. Pioneer 10/11 positions are projections along their escape trajectories; no signal has been received from them since the last-contact year shown.",
@@ -16,8 +16,8 @@
         "ja": "ボイジャー1号"
       },
       "horizonsCommand": "-31",
-      "distanceFromSunAU": 172.736,
-      "distanceFromEarthAU": 173.514,
+      "distanceFromSunAU": 172.746,
+      "distanceFromEarthAU": 173.52,
       "oneWaySignalHours": 24.05,
       "escapeRateAUyr": 3.561,
       "status": "active",
@@ -32,9 +32,9 @@
         "ja": "ボイジャー2号"
       },
       "horizonsCommand": "-32",
-      "distanceFromSunAU": 144.816,
-      "distanceFromEarthAU": 145.545,
-      "oneWaySignalHours": 20.17,
+      "distanceFromSunAU": 144.824,
+      "distanceFromEarthAU": 145.558,
+      "oneWaySignalHours": 20.18,
       "escapeRateAUyr": 3.174,
       "status": "active",
       "lastContactYear": null
@@ -48,8 +48,8 @@
         "ja": "パイオニア10号"
       },
       "horizonsCommand": "-23",
-      "distanceFromSunAU": 142.502,
-      "distanceFromEarthAU": 141.54,
+      "distanceFromSunAU": 142.509,
+      "distanceFromEarthAU": 141.551,
       "oneWaySignalHours": 19.62,
       "escapeRateAUyr": 2.493,
       "status": "lost",
@@ -64,8 +64,8 @@
         "ja": "パイオニア11号"
       },
       "horizonsCommand": "-24",
-      "distanceFromSunAU": 118.488,
-      "distanceFromEarthAU": 119.419,
+      "distanceFromSunAU": 118.495,
+      "distanceFromEarthAU": 119.429,
       "oneWaySignalHours": 16.55,
       "escapeRateAUyr": 2.333,
       "status": "lost",
@@ -80,8 +80,8 @@
         "ja": "ニューホライズンズ"
       },
       "horizonsCommand": "-98",
-      "distanceFromSunAU": 66.369,
-      "distanceFromEarthAU": 67.311,
+      "distanceFromSunAU": 66.377,
+      "distanceFromEarthAU": 67.323,
       "oneWaySignalHours": 9.33,
       "escapeRateAUyr": 2.854,
       "status": "active",
