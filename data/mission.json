@@ -71,6 +71,19 @@
   },
   "missionUpdates": [
     {
+      "date": "2026-12-22",
+      "title_en": "NASA's Voyager 1 Returns Science Data to Earth Again",
+      "title_zh": "NASA 航海家1號再次向地球傳回科學資料",
+      "title_es": "La Voyager 1 de la NASA vuelve a enviar datos científicos a la Tierra",
+      "title_ja": "NASAのボイジャー1号、再び地球へ科学データを送信",
+      "summary_en": "For the first time in more than a month, Voyager 1 is returning science data to Earth. The team commanded it to begin transmitting science instrument data on December 17, 2026, and the first data reached the Deep Space Network on December 19, after engineering data resumed on December 8. Engineers will analyze full memory readouts from two onboard computers to confirm they are healthy, and a fix for an expected clock sync issue is planned for early 2027.",
+      "summary_zh": "航海家1號時隔一個多月，首次再次向地球傳回科學資料。團隊於2026年12月17日下令太空船開始傳送科學儀器資料，首批資料於12月19日抵達深空網路；工程資料則已於12月8日先行恢復。工程師將分析兩台機載電腦的完整記憶體讀出資料以確認其健康狀態，並計畫於2027年初修正預期的時鐘同步問題。",
+      "summary_es": "Por primera vez en más de un mes, Voyager 1 vuelve a enviar datos científicos a la Tierra. El equipo le ordenó comenzar a transmitir datos de sus instrumentos científicos el 17 de diciembre de 2026, y los primeros datos llegaron a la Red de Espacio Profundo el 19 de diciembre, después de que los datos de ingeniería se reanudaran el 8 de diciembre. Los ingenieros analizarán lecturas completas de memoria de dos computadoras de a bordo para confirmar su buen estado, y se planea corregir un problema esperado de sincronización del reloj a principios de 2027.",
+      "summary_ja": "ボイジャー1号は1か月以上ぶりに、再び地球へ科学データを送っています。チームは2026年12月17日に科学機器データの送信開始を指令し、最初のデータは12月19日に深宇宙ネットワークへ届きました。工学データは12月8日に先に再開していました。技術者は搭載コンピューター2台のメモリ全体の読み出しを解析して健全性を確認する予定で、予想される時計の同期ずれの修正は2027年初めに計画されています。",
+      "source": "NASA Science — Voyager Blog",
+      "sourceUrl": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/"
+    },
+    {
       "date": "2026-12-10",
       "title_en": "NASA's Voyager 1 Sending Data to Earth Again",
       "title_zh": "NASA 航海家1號再次向地球傳送資料",

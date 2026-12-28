@@ -73,14 +73,14 @@
     "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/"
   },
   "status": {
-    "en": "Extended Mission — Engineering data resumed Dec 8, 2026; science data paused",
-    "zh": "延伸任務中 — 2026年12月8日恢復工程資料，科學資料暫停",
-    "es": "Misión extendida — Datos de ingeniería reanudados el 8 de dic. de 2026; datos científicos en pausa",
-    "ja": "延長ミッション中 — 2026年12月8日に工学データを再開、科学データは一時停止中",
-    "en_kid": "Sending health updates again — science paused while NASA checks on it!",
-    "zh_kid": "又開始傳送健康報告了——科學資料先暫停，讓 NASA 幫它檢查！",
-    "es_kid": "¡Volvió a enviar informes de salud — la ciencia está en pausa mientras la NASA lo revisa!",
-    "ja_kid": "また健康レポートを送り始めたよ——科学データはNASAの点検中につき一時停止中！"
+    "en": "Extended Mission — Science data resumed Dec 17, 2026 (first data received Dec 19)",
+    "zh": "延伸任務中 — 2026年12月17日恢復科學資料傳送（12月19日收到首批資料）",
+    "es": "Misión extendida — Datos científicos reanudados el 17 de dic. de 2026 (primeros datos recibidos el 19 de dic.)",
+    "ja": "延長ミッション中 — 2026年12月17日に科学データ送信を再開（12月19日に最初のデータを受信）",
+    "en_kid": "Sending science data home again — its instruments are back to work!",
+    "zh_kid": "又開始把科學資料傳回家了——它的儀器恢復工作啦！",
+    "es_kid": "¡Vuelve a enviar datos científicos a casa — sus instrumentos están de nuevo en marcha!",
+    "ja_kid": "また科学データを地球へ送り始めたよ——機器が仕事に戻ったんだ！"
   },
   "instruments": {
     "totalExperiments": 11,
