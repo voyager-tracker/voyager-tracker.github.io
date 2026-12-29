@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "source": "NASA JPL Horizons API",
   "sourceUrl": "https://ssd.jpl.nasa.gov/horizons/",
   "note_en": "Geometric state vectors from JPL Horizons. Pioneer 10/11 positions are projections along their escape trajectories; no signal has been received from them since the last-contact year shown.",
@@ -16,8 +16,8 @@
         "ja": "ボイジャー1号"
       },
       "horizonsCommand": "-31",
-      "distanceFromSunAU": 172.775,
-      "distanceFromEarthAU": 173.536,
+      "distanceFromSunAU": 172.785,
+      "distanceFromEarthAU": 173.541,
       "oneWaySignalHours": 24.05,
       "escapeRateAUyr": 3.561,
       "status": "active",
@@ -32,8 +32,8 @@
         "ja": "ボイジャー2号"
       },
       "horizonsCommand": "-32",
-      "distanceFromSunAU": 144.85,
-      "distanceFromEarthAU": 145.595,
+      "distanceFromSunAU": 144.859,
+      "distanceFromEarthAU": 145.607,
       "oneWaySignalHours": 20.18,
       "escapeRateAUyr": 3.174,
       "status": "active",
@@ -48,8 +48,8 @@
         "ja": "パイオニア10号"
       },
       "horizonsCommand": "-23",
-      "distanceFromSunAU": 142.53,
-      "distanceFromEarthAU": 141.584,
+      "distanceFromSunAU": 142.536,
+      "distanceFromEarthAU": 141.596,
       "oneWaySignalHours": 19.63,
       "escapeRateAUyr": 2.493,
       "status": "lost",
@@ -64,8 +64,8 @@
         "ja": "パイオニア11号"
       },
       "horizonsCommand": "-24",
-      "distanceFromSunAU": 118.514,
-      "distanceFromEarthAU": 119.457,
+      "distanceFromSunAU": 118.52,
+      "distanceFromEarthAU": 119.466,
       "oneWaySignalHours": 16.56,
       "escapeRateAUyr": 2.333,
       "status": "lost",
@@ -80,8 +80,8 @@
         "ja": "ニューホライズンズ"
       },
       "horizonsCommand": "-98",
-      "distanceFromSunAU": 66.4,
-      "distanceFromEarthAU": 67.36,
+      "distanceFromSunAU": 66.408,
+      "distanceFromEarthAU": 67.371,
       "oneWaySignalHours": 9.34,
       "escapeRateAUyr": 2.854,
       "status": "active",
